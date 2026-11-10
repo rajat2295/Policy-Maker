@@ -56,8 +56,6 @@ cd Policy-Maker
 
 # 📊 Dashboard Content Editing Guide
 
-This guide is designed for non-technical team members to easily update text, change graph data, and manage tabs directly through the GitHub website, no developer tools required. We deliberately structure this codebase with clear inline placeholders to streamline your editing workflow.
-
 ## 📝 The Basics: How to Edit in GitHub
 
 To make changes to this dashboard directly on GitHub:
