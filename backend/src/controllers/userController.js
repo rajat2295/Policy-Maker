@@ -1,10 +1,12 @@
 import { User, createToken } from "../models/userModel.js";
 import { Auth } from "../models/authModel.js";
+import { emailFromGoogle } from "../services/googleAuth.js";
 // login user controller
 const signupWithGoogle = async (req, res) => {
-  const { refId, email } = req.body;
+  const { refId, credential } = req.body;
 
   try {
+    const email = await emailFromGoogle(credential);
     await Auth.verifyRefId(refId);
     const auth = await Auth.exhaustRefId(refId, email);
     const token = createToken(auth._id);
@@ -63,9 +65,11 @@ const verifyRefId = async (req, res) => {
     return res.status(400).json({ error: error.message });
   }
 };
+// log in with Google: the email comes from Google's signed token
 const verifyEmail = async (req, res) => {
-  const { email } = req.body;
+  const { credential } = req.body;
   try {
+    const email = await emailFromGoogle(credential);
     const auth = await Auth.verifyEmail(email);
     const token = createToken(auth._id);
     res.status(200).json({ email, token });

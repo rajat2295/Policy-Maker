@@ -53,6 +53,7 @@ cd Policy-Maker
 
 1.  **Setup env file** Create a file named .env in both the frontend and backend folders within Policy-Makers folder
 2.  **Fill in the env values** to run the project on local
+    - Signing in with Google needs `GOOGLE_CLIENT_ID` in the backend, with the same value as `VITE_GOOGLE_CLIENT_ID` in the frontend. The live site reads both from the Environment pages on Render.
 
 # 📊 Dashboard Content Editing Guide
 
