@@ -1,5 +1,4 @@
-import React, { use, useEffect, useState } from "react";
-import axios from "axios";
+import React, { useEffect, useState } from "react";
 import { GridItem } from "../components/GridItem";
 import { BarGraph } from "../components/BarGraph";
 import { useAuthContext } from "../hooks/useAuthContext";
@@ -9,10 +8,13 @@ import { Histogram } from "../components/Histogram";
 import { DashboardTabs } from "../components/Tabs";
 import { StackedGraph } from "../components/StackedGraph";
 import { BubbleGraph } from "../components/BubbleGraph";
+import { SummaryBarGraph } from "../components/SummaryBarGraph";
+import { errorMessage, fetchSource, fetchSurvey } from "../helpers/api";
 import {
   FREQUENCY_ORDER,
   OCCASION_FREQUENCY,
-  USEFULNESS_FREQUENCY_ORDER,
+  REACH_OUT_ORDER,
+  TABS,
 } from "../helpers/constants";
 
 // 1. Define Manual Sort Orders for Filters
@@ -55,18 +57,14 @@ const ALL_GRAPHS = [
       "Rank the following in terms of the most (1) to least (7) effective approaches economists might use to communicate results.", // [CONFIGURABLE_TEXT]
   },
   {
-    id: "topic-usefulness",
+    id: "reach-out",
     tab: 0,
-    title: "Usefulness of research on different topics", // [CONFIGURABLE_TEXT]
+    title: "Policymakers' preferences for academic economists to reach out", // [CONFIGURABLE_TEXT]
     component: (data) => (
-      <BarGraph
-        data={data}
-        column="reach_out"
-        customOrder={USEFULNESS_FREQUENCY_ORDER}
-      />
+      <BarGraph data={data} column="reach_out" customOrder={REACH_OUT_ORDER} />
     ),
     caption:
-      "Do you think it would be useful if there was more research on [topic] produced by academic economists?", // [CONFIGURABLE_TEXT]
+      "Hypothetically, would you like it if academic economists in relevant fields reached out to you more often to share their research?", // [CONFIGURABLE_TEXT]
   },
   {
     id: "policy-pref",
@@ -145,15 +143,12 @@ const ALL_GRAPHS = [
   {
     id: "reach-out-tab2",
     tab: 2,
-    title: "Policymakers preferences for academic economists to reach out", // [CONFIGURABLE_TEXT]
+    title: "Policymakers' preferences for academic economists to reach out", // [CONFIGURABLE_TEXT]
     component: (data) => (
-      <BarGraph
-        data={data}
-        column="reach_out"
-        customOrder={USEFULNESS_FREQUENCY_ORDER}
-      />
+      <BarGraph data={data} column="reach_out" customOrder={REACH_OUT_ORDER} />
     ),
-    caption: "Desire for economists to reach out directly.", // [CONFIGURABLE_TEXT]
+    caption:
+      "Hypothetically, would you like it if academic economists in relevant fields reached out to you more often to share their research?", // [CONFIGURABLE_TEXT]
   },
   {
     id: "new-existing-tab3",
@@ -207,16 +202,17 @@ const ALL_GRAPHS = [
     id: "non-work-reasons",
     tab: 3,
     size: "xl",
-    title: "Reasons to not read more academic economics research", // [CONFIGURABLE_TEXT]
+    title: "Topics policymakers value outside their own area", // [CONFIGURABLE_TEXT]
     component: (data) => (
       <AverageRankBarGraph data={data} keyPrefix="rank_nowork_" />
     ),
-    caption: "Valuable research areas for those not currently working in them.", // [CONFIGURABLE_TEXT]
+    caption:
+      "Among policymakers who do not work in the area, the share who ranked it in their top five most valuable for research.", // [CONFIGURABLE_TEXT]
   },
   {
     id: "useful-factors",
     tab: 3,
-    title: "What makes academic economics research useful to policymakers", // [CONFIGURABLE_TEXT]
+    title: "Usefulness of research on different topics", // [CONFIGURABLE_TEXT]
     size: "xl",
     component: (data) => (
       <StackedGraph
@@ -231,7 +227,8 @@ const ALL_GRAPHS = [
         ]}
       />
     ),
-    caption: "Factors determining the usefulness of research.", // [CONFIGURABLE_TEXT]
+    caption:
+      "Do you think it would be useful if there was more research on [topic] produced by academic economists? Each topic was only asked about to policymakers who work in that area.", // [CONFIGURABLE_TEXT]
   },
   {
     id: "treatment-effect",
@@ -241,7 +238,98 @@ const ALL_GRAPHS = [
     component: (data) => <BubbleGraph data={data} />,
     caption: "Engagement change if research matched type preferences.", // [CONFIGURABLE_TEXT]
   },
+
+  // --- Other data sources. The numbers come from backend/data/<source>.json, ---
+  // --- which the scripts in data-build/ create. ---
+  {
+    id: "ari-fields",
+    tab: 4,
+    title: "Fields of economics in governments' research priorities", // [CONFIGURABLE_TEXT]
+    component: (data) => (
+      <SummaryBarGraph
+        chart={data.charts.fields}
+        unit="research priorities"
+        axisLabel="Share of research priorities"
+      />
+    ),
+    caption:
+      "Based on the Areas of Research Interest published by UK government bodies and the Learning Agendas published by US federal agencies. Each priority can fall into up to three fields, so the bars add up to more than 100%.", // [CONFIGURABLE_TEXT]
+  },
+  {
+    id: "ari-topics",
+    tab: 4,
+    title: "Most common topics in governments' research priorities", // [CONFIGURABLE_TEXT]
+    component: (data) => (
+      <SummaryBarGraph
+        chart={data.charts.topics}
+        unit="research priorities"
+        axisLabel="Share of research priorities"
+      />
+    ),
+    caption:
+      "The 15 most common topics (two-character JEL codes). Each priority can cover up to three topics.", // [CONFIGURABLE_TEXT]
+  },
+  {
+    id: "overton-journals",
+    tab: 5,
+    title: "Which journals' papers are cited in policy documents", // [CONFIGURABLE_TEXT]
+    component: (data) => (
+      <SummaryBarGraph
+        chart={data.charts.journals}
+        unit="papers"
+        axisLabel="Share of papers cited at least once"
+      />
+    ),
+    caption:
+      "Share of papers published in 2016–2021 that at least one policy document has cited. Choose who is doing the citing.", // [CONFIGURABLE_TEXT]
+  },
+  {
+    id: "overton-years",
+    tab: 5,
+    title: "Papers cited in policy documents, by year of publication", // [CONFIGURABLE_TEXT]
+    component: (data) => (
+      <SummaryBarGraph
+        chart={data.charts.years}
+        unit="papers"
+        axisLabel="Share of papers cited at least once"
+      />
+    ),
+    caption:
+      "Share of papers cited by at least one policy document so far, by year of publication. Recent papers have had less time to be cited.", // [CONFIGURABLE_TEXT]
+  },
+  {
+    id: "speeches-fields",
+    tab: 6,
+    title: "Fields of economics in policymakers' public statements", // [CONFIGURABLE_TEXT]
+    component: (data) => (
+      <SummaryBarGraph
+        chart={data.charts.fields}
+        unit="statements"
+        axisLabel="Share of statements"
+      />
+    ),
+    caption:
+      "Statements on economic policy by the heads of UK ministerial departments and US federal agencies, July 2026. Each statement can fall into up to three fields.", // [CONFIGURABLE_TEXT]
+  },
+  {
+    id: "speeches-topics",
+    tab: 6,
+    title: "Most common topics in policymakers' public statements", // [CONFIGURABLE_TEXT]
+    component: (data) => (
+      <SummaryBarGraph
+        chart={data.charts.topics}
+        unit="statements"
+        axisLabel="Share of statements"
+      />
+    ),
+    caption:
+      "The 15 most common topics (two-character JEL codes), July 2026. Each statement can cover up to three topics.", // [CONFIGURABLE_TEXT]
+  },
 ];
+
+const sourceOf = (graph) => TABS.find((t) => t.id === graph.tab)?.source;
+// Graphs on unpublished tabs are left out everywhere, including the search.
+const VISIBLE_GRAPHS = ALL_GRAPHS.filter(sourceOf);
 
 // 3. Filter Configuration
 // Functionality: Maps the data property keys to user-friendly labels displayed in the filter dropdowns.
@@ -254,18 +342,17 @@ const filterConfig = [
 
 export const HomePage = ({ searchTerm, defaultActiveTab = 0 }) => {
   // State Functionality:
-  // - surveys: The raw/processed data from the database.
-  // - filteredSurveyData: The subset of data that matches current user filters.
+  // - survey: Grouped counts for the current filters. The server does the counting,
+  //   so individual responses never reach the browser.
+  // - sources: Summary files for the other data sources, loaded when first needed.
   // - filterSelections: Tracks which items (countries, sectors, etc.) are currently selected.
-  const [surveys, setSurveys] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [filteredSurveyData, setFilteredSurveyData] = useState([]);
-  const [activeTab, setActiveTab] = useState(0);
+  const [survey, setSurvey] = useState(null);
+  const [sources, setSources] = useState({});
+  const [error, setError] = useState(null);
+  const [activeTab, setActiveTab] = useState(defaultActiveTab);
   const [filteredGraphTitles, setFilteredGraphTitles] = useState([]);
 
   const { user } = useAuthContext();
-  const MIN_SURVEY_COUNT = 5; // [EDITABLE_VALUE]: Minimum respondents required to show data for privacy reasons.
-
   // Initialization: Creates an empty array for each filter key defined in filterConfig.
   const [filterSelections, setFilterSelections] = useState(
     filterConfig.reduce((obj, { key }) => ({ ...obj, [key]: [] }), {}),
@@ -283,7 +370,6 @@ export const HomePage = ({ searchTerm, defaultActiveTab = 0 }) => {
       {},
     );
     setFilterSelections(cleared);
-    setFilteredSurveyData(surveys);
   };
 
   // Functionality: Listens for a custom 'jump-to-graph' event (likely from a sidebar or search result).
@@ -312,7 +398,7 @@ export const HomePage = ({ searchTerm, defaultActiveTab = 0 }) => {
   useEffect(() => {
     if (searchTerm) {
       const lowerCaseSearch = searchTerm.toLowerCase();
-      const results = ALL_GRAPHS.filter((graph) =>
+      const results = VISIBLE_GRAPHS.filter((graph) =>
         graph.title.toLowerCase().includes(lowerCaseSearch),
       );
       setFilteredGraphTitles(results);
@@ -325,116 +411,72 @@ export const HomePage = ({ searchTerm, defaultActiveTab = 0 }) => {
     setActiveTab(defaultActiveTab);
   }, [defaultActiveTab]);
 
-  // Functionality: The core Data Pipeline.
-  // 1. Fetches data from the API.
-  // 2. Flattens multi-choice sectors: If a person works in 'Health' and 'Education',
-  //    this code creates two separate data rows for that person so they appear in both filter counts.
-  // 3. Normalizes 'Elected' status from varied formats (boolean/string) into a standard "Yes/No".
+  // Functionality: Asks the server for new counts whenever the filters change.
   useEffect(() => {
-    const fetchSurveys = async () => {
-      if (loading) setLoading(true);
-      try {
-        const res = await axios.get(
-          `${import.meta.env.VITE_REACT_APP_BACKEND_BASEURL}/api/surveys`,
-          {
-            headers: { Authorization: `Bearer ${user.token}` },
-          },
-        );
-
-        const processed = res.data.surveys.map((survey) => {
-          // 1. Identify active sectors but keep them in an ARRAY
-          const activeSectors = Object.keys(survey)
-            .filter(
-              (key) =>
-                key.startsWith("workin_") &&
-                (Number(survey[key]) === 1 || survey[key] === "1"),
-            )
-            .map((key) => {
-              const raw = key.replace("workin_", "").replace(/_/g, " ");
-              return raw.charAt(0).toUpperCase() + raw.slice(1);
-            });
-
-          // 2. Normalize Elected status
-          const val = survey.elected;
-          const isElected =
-            val === 1 ||
-            val === "1" ||
-            val === true ||
-            (typeof val === "string" && val.toLowerCase().trim() === "yes")
-              ? "Yes"
-              : "No";
-
-          // 3. RETURN ONE ROW PER PERSON
-          return {
-            ...survey,
-            derived_sector:
-              activeSectors.length > 0 ? activeSectors : ["Unspecified"],
-            elected: isElected,
-          };
-        });
-
-        setSurveys(processed);
-        setFilteredSurveyData(processed);
-        setLoading(false);
-      } catch (error) {
-        console.error("Error fetching surveys:", error);
-        setLoading(false);
-      }
+    if (!user) return;
+    let current = true; // ignore a slow reply if the filters have changed since
+    fetchSurvey(user, filterSelections)
+      .then((data) => {
+        if (!current) return;
+        setSurvey(data);
+        setError(null);
+      })
+      .catch((err) => {
+        console.error("Error fetching survey counts:", err);
+        if (current) setError(errorMessage(err));
+      });
+    return () => {
+      current = false;
     };
-    if (user) fetchSurveys();
-  }, [user]);
+  }, [user, filterSelections]);
 
-  // Functionality: Logic to filter the survey array by checking if each row matches ALL active filter categories.
-  const applyAllFilters = (data, selections) =>
-    data.filter((row) =>
-      filterConfig.every(({ key }) => {
-        const selectedItems = selections[key];
-        if (!selectedItems.length) return true;
-
-        const rowValue = row[key];
-        // Logic: If the data is an array (sectors), check for intersection
-        if (Array.isArray(rowValue)) {
-          return rowValue.some((val) => selectedItems.includes(val));
-        }
-        // Standard match for Country, Years, etc.
-        return selectedItems.includes(rowValue);
-      }),
-    );
-
-  // Functionality: Calculates counts for a specific filter while ignoring its own selections.
-  // (e.g., while filtering countries, the country dropdown should still show counts for all countries
-  // matching the current 'Sector' or 'Years' filters).
-  const getFilteredForFilter = (data, selections, excludeKey) =>
-    data.filter((row) =>
-      filterConfig.every(
-        ({ key }) =>
-          key === excludeKey ||
-          !selections[key].length ||
-          selections[key].includes(row[key]),
-      ),
-    );
-
-  // Functionality: Updates the state when a user toggles a filter and immediately triggers the re-filtering of data.
-  const handleMultiFilterChange = (filterKey, newSelection) => {
-    setFilterSelections((prev) => {
-      const updated = { ...prev, [filterKey]: newSelection };
-      setFilteredSurveyData(applyAllFilters(surveys, updated));
-      return updated;
-    });
-  };
-
-  // Functionality: Statistical calculations to show "Showing X of Y".
-  // Uses a Set on IDs to ensure we count unique people, not the "flattened" sector rows.
-  const uniqueFilteredCount = new Set(
-    filteredSurveyData.map((s) => s.id || s._id),
-  ).size;
-  const uniqueTotalCount = new Set(surveys.map((s) => s.id || s._id)).size;
-  const hasEnoughData = uniqueFilteredCount >= MIN_SURVEY_COUNT;
+  // Functionality: Updates the state when a user toggles a filter.
+  const handleMultiFilterChange = (filterKey, newSelection) =>
+    setFilterSelections((prev) => ({ ...prev, [filterKey]: newSelection }));
 
   // Functionality: Determines which graphs to display (Search results vs Tab selection).
   const currentGraphs = searchTerm
     ? filteredGraphTitles
-    : ALL_GRAPHS.filter((graph) => graph.tab === activeTab);
+    : VISIBLE_GRAPHS.filter((graph) => graph.tab === activeTab);
+
+  // Functionality: Loads the summary file of any other source that is on screen.
+  const neededSources = [...new Set(currentGraphs.map(sourceOf))]
+    .filter((source) => source !== "survey")
+    .join(",");
+  useEffect(() => {
+    if (!user || !neededSources) return;
+    neededSources.split(",").forEach((source) =>
+      fetchSource(user, source)
+        .then((data) => setSources((prev) => ({ ...prev, [source]: data })))
+        .catch((err) => {
+          console.error(`Error fetching ${source}:`, err);
+          setError(errorMessage(err));
+        }),
+    );
+  }, [user, neededSources]);
+
+  // The filters and respondent count only apply to the survey graphs.
+  const showsSurvey =
+    !currentGraphs.length ||
+    currentGraphs.some((g) => sourceOf(g) === "survey");
+
+  const renderGraph = (graph) => {
+    const source = sourceOf(graph);
+    if (source === "survey")
+      return survey.enough ? (
+        graph.component(survey)
+      ) : (
+        <p className="p-4 text-gray-600">
+          Fewer than {survey.minCount} policymakers match these filters, so this
+          graph is hidden. Try removing a filter. {/* [CONFIGURABLE_TEXT] */}
+        </p>
+      );
+    return sources[source] ? (
+      graph.component(sources[source])
+    ) : (
+      <p className="p-4 text-gray-600">Loading...</p>
+    );
+  };
 
   return (
     <div className="min-h-screen bg-white">
@@ -452,77 +494,82 @@ export const HomePage = ({ searchTerm, defaultActiveTab = 0 }) => {
               </p>
             </div>
             {/* Functionality: Dynamic Statistics Widget */}
-            <div>
-              <h2 className="text-xl font-semibold text-gray-900 mb-1">
-                Results Summary {/* [CONFIGURABLE_TEXT] */}
-              </h2>
-              <p className="text-gray-600 text-sm">
-                Showing{" "}
-                <span className="font-medium text-gray-900">
-                  {uniqueFilteredCount}
-                </span>{" "}
-                of{" "}
-                <span className="font-medium text-gray-900">
-                  {uniqueTotalCount}
-                </span>{" "}
-                unique responses
-              </p>
-              <div className="mt-2">
-                <span
-                  className={`inline-flex items-center px-3 py-1 text-xs font-medium rounded-lg border ${
-                    hasEnoughData
-                      ? "text-emerald-800 bg-emerald-50 border-emerald-200"
-                      : "text-amber-800 bg-amber-50 border-amber-200"
-                  }`}
-                >
-                  {hasEnoughData
-                    ? "✓ Sufficient data" // [CONFIGURABLE_TEXT]
-                    : `⚠ Need ${MIN_SURVEY_COUNT}+ responses`}{" "}
-                </span>
+            {survey && showsSurvey && (
+              <div>
+                <h2 className="text-xl font-semibold text-gray-900 mb-1">
+                  Results Summary {/* [CONFIGURABLE_TEXT] */}
+                </h2>
+                <p className="text-gray-600 text-sm">
+                  Showing{" "}
+                  <span className="font-medium text-gray-900">
+                    {survey.matching ?? `fewer than ${survey.minCount}`}
+                  </span>{" "}
+                  of{" "}
+                  <span className="font-medium text-gray-900">
+                    {survey.total}
+                  </span>{" "}
+                  unique responses
+                </p>
+                <div className="mt-2">
+                  <span
+                    className={`inline-flex items-center px-3 py-1 text-xs font-medium rounded-lg border ${
+                      survey.enough
+                        ? "text-emerald-800 bg-emerald-50 border-emerald-200"
+                        : "text-amber-800 bg-amber-50 border-amber-200"
+                    }`}
+                  >
+                    {survey.enough
+                      ? "✓ Sufficient data" // [CONFIGURABLE_TEXT]
+                      : `⚠ Need ${survey.minCount}+ responses`}{" "}
+                  </span>
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </header>
 
         {/* Functionality: Sticky Filter Interface */}
-        <div className="sticky top-[64px] z-30 bg-gray-50 rounded-lg p-6 border border-gray-200 flex flex-wrap items-center gap-4">
-          {filterConfig.map(({ key, label }) => (
-            <MultiSelect
-              key={key}
-              apiData={surveys}
-              filteredDataForCounts={getFilteredForFilter(
-                surveys,
-                filterSelections,
-                key,
-              )}
-              selectedValues={filterSelections[key]}
-              onChange={(vals) => handleMultiFilterChange(key, vals)}
-              filterKey={key}
-              filterName={label}
-              customSortOrder={CUSTOM_SORT_ORDERS[key]}
-            />
-          ))}
+        {survey && showsSurvey && (
+          <div className="sticky top-[64px] z-30 bg-gray-50 rounded-lg p-6 border border-gray-200 flex flex-wrap items-center gap-4">
+            {filterConfig.map(({ key, label }) => (
+              <MultiSelect
+                key={key}
+                serverOptions={survey.options[key]}
+                minCount={survey.minCount}
+                selectedValues={filterSelections[key]}
+                onChange={(vals) => handleMultiFilterChange(key, vals)}
+                filterName={label}
+                customSortOrder={CUSTOM_SORT_ORDERS[key]}
+              />
+            ))}
 
-          {/* Functionality: Conditional 'Clear All' button (only visible when filters are applied) */}
-          {hasActiveFilters && (
-            <button
-              onClick={clearAllFilters}
-              className="px-4 py-2 text-sm text-white hover:font-bold bg-red-600 border border-red-200 hover:border-red-600 rounded-lg transition-all focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
-            >
-              Clear All Filters {/* [CONFIGURABLE_TEXT] */}
-            </button>
-          )}
-        </div>
+            {/* Functionality: Conditional 'Clear All' button (only visible when filters are applied) */}
+            {hasActiveFilters && (
+              <button
+                onClick={clearAllFilters}
+                className="px-4 py-2 text-sm text-white hover:font-bold bg-red-600 border border-red-200 hover:border-red-600 rounded-lg transition-all focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
+              >
+                Clear All Filters {/* [CONFIGURABLE_TEXT] */}
+              </button>
+            )}
+          </div>
+        )}
 
         {/* Functionality: Main View Switcher (Loading vs Empty vs Chart Data) */}
-        {loading ? (
-          <div className="flex justify-center py-12 text-gray-600">
-            Loading surveys... {/* [CONFIGURABLE_TEXT] */}
+        {error && (
+          <div
+            role="alert"
+            className="mt-6 p-4 text-red-800 bg-red-50 border border-red-200 rounded-lg"
+          >
+            {error}
           </div>
-        ) : uniqueFilteredCount === 0 ? (
-          <div className="text-center py-12 text-gray-500">
-            No data found matching your filters. {/* [CONFIGURABLE_TEXT] */}
-          </div>
+        )}
+        {!survey ? (
+          !error && (
+            <div className="flex justify-center py-12 text-gray-600">
+              Loading data... {/* [CONFIGURABLE_TEXT] */}
+            </div>
+          )
         ) : (
           <>
             {/* Functionality: Tab Navigation (Hidden when searching) */}
@@ -535,38 +582,25 @@ export const HomePage = ({ searchTerm, defaultActiveTab = 0 }) => {
               </div>
             )}
 
-            {/* Functionality: Conditional Rendering of Charts vs 'Insufficient Data' warning */}
-            {hasEnoughData ? (
-              <section className="mb-12 mt-6">
-                <div className="space-y-8">
-                  {currentGraphs.map((graph) => (
-                    <div
-                      key={graph.id}
-                      id={graph.id}
-                      className="bg-white border border-gray-200 rounded-lg shadow-sm scroll-mt-64 transition-all duration-500"
+            <section className="mb-12 mt-6">
+              <div className="space-y-8">
+                {currentGraphs.map((graph) => (
+                  <div
+                    key={graph.id}
+                    id={graph.id}
+                    className="bg-white border border-gray-200 rounded-lg shadow-sm scroll-mt-64 transition-all duration-500"
+                  >
+                    <GridItem
+                      title={graph.title}
+                      caption={graph.caption}
+                      size={graph.size}
                     >
-                      <GridItem
-                        title={graph.title}
-                        caption={graph.caption}
-                        size={graph.size}
-                      >
-                        {graph.component(filteredSurveyData)}
-                      </GridItem>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            ) : (
-              <section className="mb-12 mt-8 bg-gray-50 border border-gray-200 rounded-lg p-12 text-center">
-                <h3 className="text-xl font-semibold text-gray-900 mb-4">
-                  Insufficient Data for Analysis {/* [CONFIGURABLE_TEXT] */}
-                </h3>
-                <p className="text-gray-600">
-                  Try adjusting your filters to see more results.{" "}
-                  {/* [CONFIGURABLE_TEXT] */}
-                </p>
-              </section>
-            )}
+                      {renderGraph(graph)}
+                    </GridItem>
+                  </div>
+                ))}
+              </div>
+            </section>
           </>
         )}
       </div>

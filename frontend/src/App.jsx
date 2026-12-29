@@ -10,16 +10,11 @@ import { useAuthContext } from "./hooks/useAuthContext";
 import ReactGA from "react-ga4";
 import { useEffect, useState } from "react";
 import posthog from "posthog-js";
+import { TABS } from "./helpers/constants";
 
 export const App = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const { user } = useAuthContext();
-  const tabs = [
-    { label: "Highlights", id: 0 },
-    { label: "Evidence", id: 1 },
-    { label: "Communication", id: 2 },
-    { label: "Type", id: 3 },
-  ];
   useEffect(() => {
     posthog.identify(
       user?.email || "anonymous_user", // Replace 'distinct_id' with your user's unique identifier
@@ -57,16 +52,16 @@ export const App = () => {
               )
             }
           />
-          {tabs.map((tab) => (
+          {TABS.map((tab) => (
             <Route
               key={tab.id}
-              path={`/${tab.label.toLowerCase()}`}
+              path={`/${tab.path}`}
               element={
                 user ? (
                   <HomePage
                     searchTerm={searchTerm}
                     setSearchTerm={setSearchTerm}
-                    activeTab={tab.id}
+                    defaultActiveTab={tab.id}
                   />
                 ) : (
                   <Navigate to="/login" />

@@ -1,6 +1,7 @@
 import express from "express";
 import dotenv from "dotenv";
 import routes from "./routes/routes.js";
+import dataRoutes from "./routes/dataRoutes.js";
 import cors from "cors";
 import { connectDB } from "./config/db.js";
 
@@ -13,6 +14,7 @@ connectDB();
 app.use("/api/auth", routes);
 app.use("/api/surveys", routes);
 app.use("/api/user", routes);
+app.use("/api/data", dataRoutes);
 
 app.listen(PORT, () => {
   console.log(`Server is running on http://localhost:${PORT}`);

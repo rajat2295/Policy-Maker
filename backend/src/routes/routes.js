@@ -1,6 +1,5 @@
 import express from "express";
 import {
-  getData,
   postData,
   putData,
   deleteData,
@@ -25,7 +24,7 @@ router.post("/signup", signupUser);
 
 router.use(requireAuth);
 // CRUD routes
-router.get("/", getData);
+// Reading survey data: see dataRoutes.js, which returns grouped counts only.
 router.post("/", postData);
 router.put("/:id ", putData);
 router.delete("/:id", deleteData);

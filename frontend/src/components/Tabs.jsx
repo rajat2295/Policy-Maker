@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom"; // Ensure correct router import
+import { TABS } from "../helpers/constants";
 /**
  * DashboardTabs Component
  * [COMPONENT_DESCRIPTION]: The primary navigation for the dashboard.
@@ -13,16 +14,11 @@ export const DashboardTabs = ({
   <nav
     role="tablist" // [ACCESSIBILITY]: Informs screen readers this is a tabbed interface
     aria-label="Dashboard sections"
-    className="flex gap-2 mb-7"
+    className="flex flex-wrap gap-2 mb-7"
     style={{ borderBottom: "2px solid #e5e7eb" }}
   >
-    {[
-      { label: "Highlights", id: 0 }, // [EDITABLE_VALUE]: Tab labels and indices
-      { label: "Evidence", id: 1 },
-      { label: "Communication", id: 2 },
-      { label: "Type", id: 3 },
-    ].map((tab) => (
-      <Link to={`/${tab.label.toLowerCase()}`} key={tab.id}>
+    {TABS.map((tab) => (
+      <Link to={`/${tab.path}`} key={tab.id}>
         <button
           type="button"
           role="tab" // [ACCESSIBILITY]: Identifies individual buttons as tabs
@@ -56,14 +52,13 @@ export const DashboardTabs = ({
            * [UX_LOGIC]: Arrow Key Navigation
            * Functionality: Implements standard tab behavior.
            * Users can cycle through "Highlights" -> "Type" using Arrow keys.
-           * Note: The current logic (mod 3) should likely be (mod 4) to match the number of tabs.
            */
           onKeyDown={(e) => {
             if (e.key === "ArrowRight" || e.key === "ArrowDown") {
-              setActiveTab((activeTab + 1) % 4);
+              setActiveTab((activeTab + 1) % TABS.length);
             }
             if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
-              setActiveTab((activeTab + 3) % 4);
+              setActiveTab((activeTab + TABS.length - 1) % TABS.length);
             }
           }}
         >

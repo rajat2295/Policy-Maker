@@ -79,25 +79,13 @@ When viewing a file, press **Ctrl+F** (or **Cmd+F** on Mac) to search for these 
 
 ---
 
-## 🗂️ Adding or Changing Tabs (`Tabs.js`)
+## 🗂️ Adding or Changing Tabs (`constants.js`)
 
-To change the main navigation tabs at the top of the dashboard:
+All tabs are in one list, `ALL_TABS`, at the bottom of `frontend/src/helpers/constants.js`. The tab bar, the menu and the page addresses all use it.
 
-1. Open the file named `Tabs.js`.
-2. Search for `[EDITABLE_VALUE]` to find the list of tabs, which looks like this:
-
-```javascript
-[
-  { label: "Highlights", id: 0 }, // [EDITABLE_VALUE]: Tab labels and indices
-  { label: "Evidence", id: 1 },
-  { label: "Communication", id: 2 },
-  { label: "Type", id: 3 },
-]
-```
-
-* **To rename a tab:** Change the text inside the quotes (e.g., change `"Type"` to `"Categories"`).
-* **To add a new tab:** Add a new line right below the last one, following the exact same format and increasing the `id` number by 1: `{ label: "New Tab Name", id: 4 },`
-* **Updating Keyboard Navigation:** If you add a 5th tab, scroll down slightly to find the keyboard arrow logic: `(activeTab + 1) % 4` and `(activeTab + 3) % 4`. Change those `4`s to a `5` so the keyboard arrow keys know there are now 5 tabs.
+* **To rename a tab:** change its `label`.
+* **To put a hidden tab on the live site:** change `published: false` to `published: true`. Hidden tabs still show when you run the site on your own computer.
+* **To add a tab:** copy a line and give it a new `id` and `path`. Then add graphs with that `tab` number to `ALL_GRAPHS` in `HomePage.jsx`, and to `GRAPHS_MAP` in `Navbar.jsx` for the menu.
 
 ---
 
@@ -126,15 +114,12 @@ The main paragraph text and bold titles above the graphs **do not** live in the 
 
 ## 🏗️ Adding a Completely New Graph
 
-To add a new graph to a page, go to the parent page file (like `Highlights.js`), find where you want the graph to appear, and copy-paste this template block. Fill in your own title, text, and data column:
+Graphs are listed in `ALL_GRAPHS` in `frontend/src/pages/HomePage.jsx`. Copy an existing entry and change its `id`, `tab`, `title`, `caption` and `column`.
 
-```jsx
-<div className="w-full mb-8">
-  <h2 className="text-xl font-bold">Type Your New Graph Title Here</h2>
-  <p className="text-gray-600 mb-4">Type a short description of what this graph shows.</p>
-  
-  <BarGraph column="type_your_exact_spreadsheet_column_name_here" data="{data}" orientation="horizontal"/>
-</div>
-```
+If a survey graph needs a column that no other graph uses, also add it to the lists in `backend/src/services/surveySummary.js` and `data-build/upload_survey.py`. The server only sends grouped counts, never individual responses, so please keep it that way.
 
-*(To change the graph type, simply swap out the word `BarGraph` in both spots for `Histogram`, `BubbleGraph`, `StackedGraph`, or `AverageRankBarGraph`, and make sure the settings inside match the `[EDITABLE_VALUE]` props that specific graph expects).*
+---
+
+## 🔄 Updating the Data
+
+See [`data-build/README.md`](data-build/README.md).

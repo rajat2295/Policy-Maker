@@ -100,11 +100,11 @@ export const StackedGraph = ({
     return reasonMap[graphType] ? Object.keys(reasonMap[graphType]) : [];
   }, [graphType]);
 
-  const grandTotal = useMemo(() => {
-    // Logic: Ensure we count unique respondents, even if data rows are duplicated
-    const uniqueIDs = new Set(data.map((item) => item.id || item._id));
-    return uniqueIDs.size;
-  }, [data]);
+  // Number who answered the ranking question (everyone who did ranked all options).
+  const answered = Object.values(data.counts[reasons[0]] ?? {}).reduce(
+    (sum, count) => sum + count,
+    0
+  );
 
   const usefulStackOrder = useMemo(() => {
     return graphType === "usefulEcon"
@@ -117,57 +117,28 @@ export const StackedGraph = ({
   /**
    * [DATA_ENGINE]: useEffect
    * Functionality:
-   * 1. De-duplicates incoming data by unique ID.
-   * 2. Aggregates responses based on graphType (Sentiment vs Ranking).
-   * 3. Calculates the 'sortValue' based on the first item in the order
-   * (this ensures the chart is ranked by the strongest sentiment).
+   * 1. Reads the number of people giving each answer (counted on the server).
+   * 2. Turns them into percentages based on graphType (Sentiment vs Ranking).
+   * 3. Sorts by "Very useful" (Sentiment) or by "1st" (Ranking), highest first.
    */
   useEffect(() => {
-    const uniqueData = Array.from(
-      new Map(data.map((item) => [item.id || item._id, item])).values()
-    );
-
     const temp = [];
-    let frequency = {};
-    let usefulFrequency = {};
-
-    reasons.forEach((reason) => {
-      frequency[reason] = { 1: 0, 2: 0, 3: 0, 4: 0 };
-      usefulFrequency[reason] = {
-        "Somewhat useful": 0,
-        "Very useful": 0,
-        "Not very useful": 0,
-        "Not useful at all": 0,
-      };
-    });
+    const countOf = (column, answer) => data.counts[column]?.[answer] ?? 0;
 
     if (graphType === "usefulEcon") {
-      uniqueData.forEach((survey) => {
-        reasons.forEach((reason) => {
-          if (
-            survey[reason] &&
-            usefulFrequency[reason][survey[reason]] !== undefined
-          ) {
-            usefulFrequency[reason][survey[reason]]++;
-          }
-        });
-      });
-
       reasons.forEach((policy) => {
-        const v1 = usefulFrequency[policy]["Somewhat useful"] || 0;
-        const v2 = usefulFrequency[policy]["Very useful"] || 0;
-        const v3 = usefulFrequency[policy]["Not very useful"] || 0;
-        const v4 = usefulFrequency[policy]["Not useful at all"] || 0;
+        const v1 = countOf(policy, "Somewhat useful");
+        const v2 = countOf(policy, "Very useful");
+        const v3 = countOf(policy, "Not very useful");
+        const v4 = countOf(policy, "Not useful at all");
         const rowTotal = v1 + v2 + v3 + v4;
+        if (!rowTotal) return; // too few answers to show
 
         temp.push({
           name: reasonMap[graphType][policy],
           totalCount: rowTotal,
           // Sorting Logic: Rank categories by the percentage of "Very useful" responses
-          sortValue: calcPercent(
-            usefulFrequency[policy][usefulStackOrder[3]],
-            rowTotal
-          ),
+          sortValue: calcPercent(v2, rowTotal),
           "Somewhat useful": calcPercent(v1, rowTotal),
           "Very useful": calcPercent(v2, rowTotal),
           "Not very useful": calcPercent(v3, rowTotal),
@@ -176,34 +147,32 @@ export const StackedGraph = ({
       });
     } else {
       /* Logic for Ranking (1st, 2nd, 3rd) */
-      uniqueData.forEach((survey) => {
-        reasons.forEach((reason) => {
-          const rank = Number(survey[reason]);
-          if (!isNaN(rank) && frequency[reason][rank] !== undefined) {
-            frequency[reason][rank]++;
-          }
-        });
-      });
-
       reasons.forEach((reason) => {
-        const v1 = frequency[reason][1] || 0;
-        const v2 = frequency[reason][2] || 0;
-        const v3 = frequency[reason][3] || 0;
+        const v1 = countOf(reason, 1);
+        const v2 = countOf(reason, 2);
+        const v3 = countOf(reason, 3);
 
         temp.push({
           name: reasonMap[graphType][reason],
-          totalCount: grandTotal,
-          sortValue: calcPercent(v1, grandTotal),
-          "1st": calcPercent(v1, grandTotal),
-          "2nd": calcPercent(v2, grandTotal),
-          "3rd": calcPercent(v3, grandTotal),
+          totalCount: answered,
+          sortValue: calcPercent(v1, answered),
+          "1st": calcPercent(v1, answered),
+          "2nd": calcPercent(v2, answered),
+          "3rd": calcPercent(v3, answered),
         });
       });
     }
 
     temp.sort((a, b) => (b.sortValue || 0) - (a.sortValue || 0));
     setFilteredData(temp);
-  }, [data, graphType, usefulStackOrder, grandTotal, reasons]);
+  }, [data, graphType, answered, reasons]);
+
+  if (!filteredData.length || (graphType !== "usefulEcon" && !answered))
+    return (
+      <p className="p-4 text-gray-600">
+        Too few policymakers answered this question to show results.
+      </p>
+    );
 
   return (
     <ResponsiveContainer width="100%" height={size === "normal" ? 600 : 800}>

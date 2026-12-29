@@ -3,18 +3,7 @@ import { Link } from "react-router-dom"; // Ensure correct router import
 import { useLogout } from "../hooks/useLogout";
 import { useAuthContext } from "../hooks/useAuthContext";
 import { useNavigate } from "react-router-dom"; // For programmatic navigation
-/**
- * [EDITABLE_VALUE]: Navigation Tab Labels
- * Functionality: These labels correspond to the tabs in the DashboardTabs component.
- * Changing a label here only changes the text in the dropdown, not the tab logic.
- */
-const NAV_CATEGORIES = [
-  { label: "Highlights", id: 0 },
-  { label: "Evidence", id: 1 },
-  { label: "Communication", id: 2 },
-  { label: "Type", id: 3 },
-];
-
+import { TABS } from "../helpers/constants";
 /**
  * [GRAPH_REGISTRY_MAP]: Nested Menu Configuration
  * Functionality: Maps each navigation category to a list of specific graphs.
@@ -24,7 +13,7 @@ const GRAPHS_MAP = {
   0: [
     { id: "learn-freq", title: "Learning Frequency" }, // [CONFIGURABLE_TEXT]
     { id: "comm-methods", title: "Communication Methods" },
-    { id: "topic-usefulness", title: "Topic Usefulness" },
+    { id: "reach-out", title: "Economist Outreach" },
     { id: "policy-pref", title: "Policy Preferences" },
   ],
   1: [
@@ -41,8 +30,21 @@ const GRAPHS_MAP = {
     { id: "new-existing-tab3", title: "New vs Existing" },
     { id: "interdisciplinary", title: "Interdisciplinary Prefs" },
     { id: "meta-analysis", title: "Meta-analysis vs Novel" },
-    { id: "useful-factors", title: "Usefulness Factors" },
+    { id: "non-work-reasons", title: "Top Topics (Others' Areas)" },
+    { id: "useful-factors", title: "Topic Usefulness" },
     { id: "treatment-effect", title: "Self-Assessed Effect" },
+  ],
+  4: [
+    { id: "ari-fields", title: "Priorities by Field" },
+    { id: "ari-topics", title: "Priorities by Topic" },
+  ],
+  5: [
+    { id: "overton-journals", title: "Policy Citations by Journal" },
+    { id: "overton-years", title: "Policy Citations by Year" },
+  ],
+  6: [
+    { id: "speeches-fields", title: "Statements by Field" },
+    { id: "speeches-topics", title: "Statements by Topic" },
   ],
 };
 
@@ -117,7 +119,7 @@ export const Navbar = ({ searchTerm, setSearchTerm }) => {
 
               {/* Functionality: First Level - Categories (Highlights, Evidence, etc.) */}
               <div className="absolute left-0 mt-0 w-48 bg-white text-slate-800 rounded-md shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all py-2 border border-slate-200">
-                {NAV_CATEGORIES.map((cat) => (
+                {TABS.map((cat) => (
                   <div
                     key={cat.id}
                     className="relative group/item px-4 py-2 hover:bg-emerald-50 cursor-default flex justify-between items-center font-medium"
@@ -144,7 +146,7 @@ export const Navbar = ({ searchTerm, setSearchTerm }) => {
                           key={g.id}
                           onClick={() => {
                             goToGraph(cat.id, g.id);
-                            navigate(`/${cat.label.toLowerCase()}`);
+                            navigate(`/${cat.path}`);
                           }} // [NAV_LOGIC]: Dispatch jump-to event and navigate to the tab route
                           className="w-full text-left px-4 py-2 text-sm hover:bg-emerald-700 hover:text-white transition-colors"
                         >

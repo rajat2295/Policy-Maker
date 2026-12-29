@@ -43,19 +43,11 @@ export const BubbleGraph = ({
    * [DATA_TRANSFORMATION_LOGIC]: Matrix Aggregation
    * Functionality:
    * 1. Creates a unique key for every possible intersection (e.g., "Never||Once a week").
-   * 2. Counts how many survey rows match that specific intersection.
+   * 2. Looks up how many policymakers gave that pair of answers.
    * 3. Flattens the matrix into an array of objects that include xIndex and yIndex.
    */
   const chartData = useMemo(() => {
-    const counts = {};
-    data.forEach((row) => {
-      const x = row[xKey];
-      const y = row[yKey];
-      if (LABELS.includes(x) && LABELS.includes(y)) {
-        const key = `${x}||${y}`;
-        counts[key] = (counts[key] || 0) + 1;
-      }
-    });
+    const counts = data.pairs[`${xKey}||${yKey}`] ?? {};
 
     return LABELS.flatMap((yLabel) =>
       LABELS.map((xLabel) => {

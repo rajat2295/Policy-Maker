@@ -11,17 +11,6 @@ import {
 import { CustomTooltip } from "./CustomTooltip";
 
 /**
- * [HELPER]: calcAverage
- * Functionality: Performs a simple arithmetic mean calculation.
- * Used here to determine the "Average Rank" or "Average Proportion" for a topic.
- */
-const calcAverage = (arr) => {
-  if (!arr.length) return 0;
-  const sum = arr.reduce((acc, v) => acc + v, 0);
-  return sum / arr.length;
-};
-
-/**
  * AverageRankBarGraph Component
  * [COMPONENT_DESCRIPTION]: A specialized bar chart that automatically scans
  * raw data for specific keys and calculates their averages.
@@ -36,29 +25,23 @@ export const AverageRankBarGraph = ({
   /**
    * [DATA_TRANSFORMATION_LOGIC]: useMemo
    * Functionality:
-   * 1. Discovery: Scans the first object in the data array to find relevant keys.
+   * 1. Discovery: Finds the columns that start with the prefix.
    * 2. Sanitization: Replaces underscores with spaces and removes prefixes for clean UI labels.
-   * 3. Computation: Iterates through all survey rows to find the mean value for each key.
+   * 3. Computation: Works out the mean from the number of people giving each value.
    * 4. Sorting: Defaults to "Descending" so the most popular items are at the top.
    */
   const chartData = useMemo(() => {
-    if (!Array.isArray(data) || data.length === 0) return [];
-
-    // 1. Collect all keys that start with the prefix (e.g., rank_nowork_health)
-    const allKeys = Object.keys(data[0] || {}).filter((key) =>
+    // 1. Collect all columns that start with the prefix (e.g., rank_nowork_health)
+    const allKeys = Object.keys(data.counts).filter((key) =>
       key.startsWith(keyPrefix)
     );
 
-    // 2. Compute averages
+    // 2. Compute averages from the count of each value
     const items = allKeys.map((key) => {
-      const values = [];
-      data.forEach((row) => {
-        const raw = row[key];
-        const num = Number(raw);
-        if (!isNaN(num)) values.push(num);
-      });
-
-      const avg = calcAverage(values);
+      const entries = Object.entries(data.counts[key]);
+      const n = entries.reduce((sum, [, count]) => sum + count, 0);
+      const total = entries.reduce((sum, [v, count]) => sum + v * count, 0);
+      const avg = total / n;
       // Logic: "rank_nowork_mental_health" -> "mental health"
       const label = key.replace(keyPrefix, "").replace(/_/g, " ");
 
@@ -116,7 +99,7 @@ export const AverageRankBarGraph = ({
             tickFormatter={(tick) => tick.toFixed(2)}
             tick={{ fontWeight: 500, fill: "#1e293b" }}
             label={{
-              value: "Proportion ranking topic in top 5", // [CONFIGURABLE_TEXT]
+              value: "Proportion of policymakers not working in the area", // [CONFIGURABLE_TEXT]
               position: "bottom",
               offset: 20,
               style: { fontWeight: 500, fill: "#1e293b" },

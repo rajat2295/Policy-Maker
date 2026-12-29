@@ -64,18 +64,12 @@ export const BarGraph = ({
   /**
    * [DATA_ENGINE]: useMemo
    * Functionality:
-   * 1. Aggregates counts for each unique value in the specified column.
+   * 1. Reads the count of each answer in the specified column.
    * 2. Converts counts into percentages based on the total responses.
    * 3. Applies custom ordering logic (e.g., placing "High" before "Low" regardless of values).
    */
   const { chartData, median, maxValue } = useMemo(() => {
-    let frequency = {};
-    data.forEach((survey) => {
-      const val = survey[column];
-      if (val !== undefined && val !== null) {
-        frequency[val] = (frequency[val] || 0) + 1;
-      }
-    });
+    const frequency = data.counts[column] ?? {};
 
     const total = Object.values(frequency).reduce((a, b) => a + b, 0);
     let chartArray = Object.keys(frequency).map((key) => ({

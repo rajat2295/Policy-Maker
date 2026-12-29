@@ -1,19 +1,16 @@
 import React, { useRef, useEffect } from "react";
 import { ChevronDownIcon, XMarkIcon } from "@heroicons/react/24/outline";
-import { isValid } from "../helpers/helper.js";
 /**
  * MultiSelect Component
  * [COMPONENT_DESCRIPTION]: A highly reusable, generic multi-select dropdown.
- * Unlike the Country filter, this accepts a 'filterKey' prop, allowing it to
- * filter any column in the dataset (Years, Elected Status, Sectors, etc.).
+ * It works for any filter whose options the server returns (Years, Elected, etc.).
  * It also supports custom sorting orders for non-alphabetical categories.
  */
 export const MultiSelect = ({
-  apiData, // The full dataset
-  filteredDataForCounts, // Data filtered by OTHER filters (for dynamic counts)
+  serverOptions, // [{ value, total, filtered }]; a null count means "fewer than minCount"
+  minCount,
   selectedValues, // Current selections from state
   onChange, // Callback to update parent state
-  filterKey, // The data key to filter by (e.g., 'years_gov')
   filterName, // The display label (e.g., 'Experience')
   customSortOrder, // [NEW_PROP]: Optional array to define manual sorting
 }) => {
@@ -23,26 +20,16 @@ export const MultiSelect = ({
   /**
    * [DATA_LOGIC]: getOptions
    * Functionality:
-   * 1. Extracts all unique non-null values for the specific filterKey.
+   * 1. Takes the options and their counts from the server.
    * 2. Sorting:
    * - If customSortOrder is provided, it maps values to their index in that list.
    * - Moves items not in the list (like 'Unspecified') to the bottom.
    * - Falls back to alphabetical sorting if no custom list exists.
-   * 3. Counting: Returns the 'total' (all data) and 'filtered' (matches other active filters) counts.
+   * 3. Counting: 'total' is all data, 'filtered' is those matching the other active filters.
    */
   const getOptions = () => {
-    // 1. Get unique values, filtering out blanks
-    // For derived_sector, we flatMap to get individual sectors out of arrays
-    const rawValues = apiData.flatMap((row) => {
-      const val = row[filterKey];
-      if (!isValid(val)) return [];
-      return filterKey === "derived_sector" && Array.isArray(val) ? val : [val];
-    });
-
-    const unique = Array.from(new Set(rawValues));
-
-    // 2. Sort Logic (remains the same)
-    unique.sort((a, b) => {
+    const sorted = [...serverOptions];
+    sorted.sort(({ value: a }, { value: b }) => {
       if (customSortOrder && customSortOrder.length > 0) {
         const indexA = customSortOrder.indexOf(a);
         const indexB = customSortOrder.indexOf(b);
@@ -52,30 +39,11 @@ export const MultiSelect = ({
       }
       return String(a).localeCompare(String(b));
     });
-
-    // 3. Counting Logic [UPDATED FOR MULTI-VALUE SUPPORT]
-    return unique.map((value) => {
-      // Inside MultiSelect.js -> getOptions
-      const countMatch = (row) => {
-        const rowVal = row[filterKey];
-        if (!isValid(rowVal)) return false;
-
-        // If the data in the row is an array (our new derived_sector format)
-        if (Array.isArray(rowVal)) {
-          return rowVal.includes(value);
-        }
-
-        // Standard equality for single-value filters
-        return rowVal === value;
-      };
-
-      return {
-        value,
-        total: apiData.filter(countMatch).length,
-        filtered: filteredDataForCounts.filter(countMatch).length,
-      };
-    });
+    return sorted;
   };
+
+  // Small groups are shown as "<5" rather than as an exact number.
+  const show = (count) => (count === null ? `<${minCount}` : count);
 
   const options = getOptions();
 
@@ -230,9 +198,9 @@ export const MultiSelect = ({
                 <span
                   id={`${opt.value}-count`}
                   className="text-xs text-gray-500"
-                  aria-label={`${opt.filtered} of ${opt.total} responses`}
+                  aria-label={`${show(opt.filtered)} of ${show(opt.total)} responses`}
                 >
-                  ({opt.filtered} of {opt.total})
+                  ({show(opt.filtered)} of {show(opt.total)})
                 </span>
               </label>
             ))}

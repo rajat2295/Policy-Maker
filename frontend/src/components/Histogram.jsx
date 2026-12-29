@@ -85,15 +85,11 @@ export const Histogram = ({
   extremeRightLabel = "",
 }) => {
   const { chartData, median, uniqueTicks, minTick, maxTick } = useMemo(() => {
-    let frequency = {};
-    let valueArray = [];
-    data.forEach((survey) => {
-      if (survey[column] !== undefined && survey[column] !== null) {
-        const val = Number(survey[column]);
-        frequency[val] = (frequency[val] || 0) + 1;
-        valueArray.push(val);
-      }
-    });
+    const frequency = data.counts[column] ?? {};
+    const valueArray = Object.entries(frequency).flatMap(([value, count]) =>
+      Array(count).fill(Number(value))
+    );
+    if (!valueArray.length) return { chartData: [] };
     const min = Math.min(...valueArray);
     const max = Math.max(...valueArray);
     let ticks = [];

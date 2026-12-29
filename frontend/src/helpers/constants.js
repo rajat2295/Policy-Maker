@@ -56,7 +56,7 @@ export const reasonMap = {
     useful_econ_educat: "Education",
     useful_econ_health: "Health",
     useful_econ_tax: "Tax Policy",
-    useful_econ_fiscal: "Fiscal and Tax Policy",
+    useful_econ_fiscal: "Fiscal and Monetary Policy",
   },
 };
 export const FREQUENCY_ORDER = [
@@ -74,10 +74,10 @@ export const OCCASION_FREQUENCY = [
   "Less than half the time",
   "Rarely or never",
 ];
-export const USEFULNESS_FREQUENCY_ORDER = [
-  "Very useful",
-  "Somewhat useful",
-  "Not at all useful",
+export const REACH_OUT_ORDER = [
+  "Yes, I would love that",
+  "Maybe, I'm not sure if it would be useful",
+  "No",
 ];
 export const CUSTOM_SORT_ORDERS = {
   years_gov: [
@@ -91,3 +91,56 @@ export const CUSTOM_SORT_ORDERS = {
 };
 
 export const DEFAULT_BAR_SIZE = 40;
+
+/**
+ * [EDITABLE_VALUE]: The dashboard tabs, used by the routes, tab bar and menu.
+ * - source: which data the tab shows. "survey" tabs have the respondent filters.
+ * - published: false keeps a tab off the live site. It still shows when the site
+ *   is run on your own computer, so you can review it first.
+ */
+const ALL_TABS = [
+  {
+    id: 0,
+    label: "Highlights",
+    path: "highlights",
+    source: "survey",
+    published: true,
+  },
+  {
+    id: 1,
+    label: "Evidence",
+    path: "evidence",
+    source: "survey",
+    published: true,
+  },
+  {
+    id: 2,
+    label: "Communication",
+    path: "communication",
+    source: "survey",
+    published: true,
+  },
+  { id: 3, label: "Type", path: "type", source: "survey", published: true },
+  {
+    id: 4,
+    label: "Government priorities",
+    path: "government-priorities",
+    source: "ari",
+    published: false,
+  },
+  {
+    id: 5,
+    label: "Cited research",
+    path: "cited-research",
+    source: "overton",
+    published: false,
+  },
+  {
+    id: 6,
+    label: "Speeches",
+    path: "speeches",
+    source: "speeches",
+    published: false,
+  },
+];
+export const TABS = ALL_TABS.filter((t) => t.published || import.meta.env.DEV);

@@ -1,0 +1,340 @@
+{
+ "source": "ari",
+ "built": "2026-12-29",
+ "input_file": "current_items_ARI_LAs -- 221026.csv",
+ "charts": {
+  "fields": {
+   "groups": {
+    "UK government": {
+     "n": 3514,
+     "bars": [
+      {
+       "name": "Microeconomics (D)",
+       "count": 1113,
+       "percentage": 31.7
+      },
+      {
+       "name": "Labor and Demographic Economics (J)",
+       "count": 752,
+       "percentage": 21.4
+      },
+      {
+       "name": "Health, Education, and Welfare (I)",
+       "count": 692,
+       "percentage": 19.7
+      },
+      {
+       "name": "Industrial Organization (L)",
+       "count": 658,
+       "percentage": 18.7
+      },
+      {
+       "name": "Economic Development, Innovation, Technological Change, and Growth (O)",
+       "count": 626,
+       "percentage": 17.8
+      },
+      {
+       "name": "Agricultural and Natural Resource Economics • Environmental and Ecological Economics (Q)",
+       "count": 562,
+       "percentage": 16.0
+      },
+      {
+       "name": "Law and Economics (K)",
+       "count": 505,
+       "percentage": 14.4
+      },
+      {
+       "name": "Other Special Topics (Z)",
+       "count": 394,
+       "percentage": 11.2
+      },
+      {
+       "name": "Public Economics (H)",
+       "count": 333,
+       "percentage": 9.5
+      },
+      {
+       "name": "International Economics (F)",
+       "count": 261,
+       "percentage": 7.4
+      },
+      {
+       "name": "Urban, Rural, Regional, Real Estate, and Transportation Economics (R)",
+       "count": 251,
+       "percentage": 7.1
+      },
+      {
+       "name": "Business Administration and Business Economics • Marketing • Accounting • Personnel Economics (M)",
+       "count": 168,
+       "percentage": 4.8
+      },
+      {
+       "name": "Financial Economics (G)",
+       "count": 94,
+       "percentage": 2.7
+      },
+      {
+       "name": "Mathematical and Quantitative Methods (C)",
+       "count": 58,
+       "percentage": 1.7
+      },
+      {
+       "name": "Macroeconomics and Monetary Economics (E)",
+       "count": 51,
+       "percentage": 1.5
+      },
+      {
+       "name": "Political Economy and Comparative Economic Systems (P)",
+       "count": 2,
+       "percentage": 0.1
+      }
+     ]
+    },
+    "US government": {
+     "n": 693,
+     "bars": [
+      {
+       "name": "Microeconomics (D)",
+       "count": 242,
+       "percentage": 34.9
+      },
+      {
+       "name": "Labor and Demographic Economics (J)",
+       "count": 171,
+       "percentage": 24.7
+      },
+      {
+       "name": "Urban, Rural, Regional, Real Estate, and Transportation Economics (R)",
+       "count": 141,
+       "percentage": 20.3
+      },
+      {
+       "name": "Public Economics (H)",
+       "count": 122,
+       "percentage": 17.6
+      },
+      {
+       "name": "Health, Education, and Welfare (I)",
+       "count": 116,
+       "percentage": 16.7
+      },
+      {
+       "name": "Agricultural and Natural Resource Economics • Environmental and Ecological Economics (Q)",
+       "count": 96,
+       "percentage": 13.9
+      },
+      {
+       "name": "Industrial Organization (L)",
+       "count": 76,
+       "percentage": 11.0
+      },
+      {
+       "name": "Business Administration and Business Economics • Marketing • Accounting • Personnel Economics (M)",
+       "count": 67,
+       "percentage": 9.7
+      },
+      {
+       "name": "Economic Development, Innovation, Technological Change, and Growth (O)",
+       "count": 56,
+       "percentage": 8.1
+      },
+      {
+       "name": "Law and Economics (K)",
+       "count": 50,
+       "percentage": 7.2
+      },
+      {
+       "name": "Financial Economics (G)",
+       "count": 44,
+       "percentage": 6.3
+      },
+      {
+       "name": "International Economics (F)",
+       "count": 39,
+       "percentage": 5.6
+      },
+      {
+       "name": "Mathematical and Quantitative Methods (C)",
+       "count": 27,
+       "percentage": 3.9
+      },
+      {
+       "name": "Macroeconomics and Monetary Economics (E)",
+       "count": 2,
+       "percentage": 0.3
+      },
+      {
+       "name": "Other Special Topics (Z)",
+       "count": 1,
+       "percentage": 0.1
+      }
+     ]
+    }
+   }
+  },
+  "topics": {
+   "groups": {
+    "UK government": {
+     "n": 3514,
+     "bars": [
+      {
+       "name": "Innovation • Research and Development • Technological Change • Intellectual Property Rights (O3)",
+       "count": 547,
+       "percentage": 15.6
+      },
+      {
+       "name": "Environmental Economics (Q5)",
+       "count": 470,
+       "percentage": 13.4
+      },
+      {
+       "name": "Legal Procedure, the Legal System, and Illegal Behavior (K4)",
+       "count": 458,
+       "percentage": 13.0
+      },
+      {
+       "name": "Information, Knowledge, and Uncertainty (D8)",
+       "count": 355,
+       "percentage": 10.1
+      },
+      {
+       "name": "Demand and Supply of Labor (J2)",
+       "count": 344,
+       "percentage": 9.8
+      },
+      {
+       "name": "Demographic Economics (J1)",
+       "count": 311,
+       "percentage": 8.9
+      },
+      {
+       "name": "Welfare Economics (D6)",
+       "count": 300,
+       "percentage": 8.5
+      },
+      {
+       "name": "Cultural Economics • Economic Sociology • Economic Anthropology (Z1)",
+       "count": 285,
+       "percentage": 8.1
+      },
+      {
+       "name": "Education and Research Institutions (I2)",
+       "count": 268,
+       "percentage": 7.6
+      },
+      {
+       "name": "Welfare, Well-Being, and Poverty (I3)",
+       "count": 251,
+       "percentage": 7.1
+      },
+      {
+       "name": "Health (I1)",
+       "count": 231,
+       "percentage": 6.6
+      },
+      {
+       "name": "Industry Studies: Transportation and Utilities (L9)",
+       "count": 183,
+       "percentage": 5.2
+      },
+      {
+       "name": "Production and Organizations (D2)",
+       "count": 179,
+       "percentage": 5.1
+      },
+      {
+       "name": "Analysis of Collective Decision-Making (D7)",
+       "count": 175,
+       "percentage": 5.0
+      },
+      {
+       "name": "Industry Studies: Services (L8)",
+       "count": 175,
+       "percentage": 5.0
+      }
+     ]
+    },
+    "US government": {
+     "n": 693,
+     "bars": [
+      {
+       "name": "Welfare Economics (D6)",
+       "count": 94,
+       "percentage": 13.6
+      },
+      {
+       "name": "Miscellaneous Issues (H8)",
+       "count": 85,
+       "percentage": 12.3
+      },
+      {
+       "name": "Information, Knowledge, and Uncertainty (D8)",
+       "count": 81,
+       "percentage": 11.7
+      },
+      {
+       "name": "Environmental Economics (Q5)",
+       "count": 78,
+       "percentage": 11.3
+      },
+      {
+       "name": "Analysis of Collective Decision-Making (D7)",
+       "count": 77,
+       "percentage": 11.1
+      },
+      {
+       "name": "Demographic Economics (J1)",
+       "count": 59,
+       "percentage": 8.5
+      },
+      {
+       "name": "Demand and Supply of Labor (J2)",
+       "count": 57,
+       "percentage": 8.2
+      },
+      {
+       "name": "Innovation • Research and Development • Technological Change • Intellectual Property Rights (O3)",
+       "count": 52,
+       "percentage": 7.5
+      },
+      {
+       "name": "Transportation Economics (R4)",
+       "count": 50,
+       "percentage": 7.2
+      },
+      {
+       "name": "Welfare, Well-Being, and Poverty (I3)",
+       "count": 49,
+       "percentage": 7.1
+      },
+      {
+       "name": "Real Estate Markets, Spatial Production Analysis, and Firm Location (R3)",
+       "count": 48,
+       "percentage": 6.9
+      },
+      {
+       "name": "Health (I1)",
+       "count": 41,
+       "percentage": 5.9
+      },
+      {
+       "name": "Business Administration (M1)",
+       "count": 41,
+       "percentage": 5.9
+      },
+      {
+       "name": "Regulation and Industrial Policy (L5)",
+       "count": 39,
+       "percentage": 5.6
+      },
+      {
+       "name": "Legal Procedure, the Legal System, and Illegal Behavior (K4)",
+       "count": 37,
+       "percentage": 5.3
+      }
+     ]
+    }
+   }
+  }
+ }
+}
