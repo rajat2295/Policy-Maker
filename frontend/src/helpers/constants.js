@@ -133,7 +133,7 @@ const ALL_TABS = [
     label: "Cited research",
     path: "cited-research",
     source: "overton",
-    published: false,
+    published: true,
   },
   {
     id: 6,
