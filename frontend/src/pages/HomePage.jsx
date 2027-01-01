@@ -9,6 +9,8 @@ import { DashboardTabs } from "../components/Tabs";
 import { StackedGraph } from "../components/StackedGraph";
 import { BubbleGraph } from "../components/BubbleGraph";
 import { SummaryBarGraph } from "../components/SummaryBarGraph";
+import { TierStackedGraph } from "../components/TierStackedGraph";
+import { BinnedScatter } from "../components/BinnedScatter";
 import { errorMessage, fetchSource, fetchSurvey } from "../helpers/api";
 import {
   FREQUENCY_ORDER,
@@ -249,11 +251,11 @@ const ALL_GRAPHS = [
       <SummaryBarGraph
         chart={data.charts.fields}
         unit="research priorities"
-        axisLabel="Share of research priorities"
+        axisLabel="Share of research priorities (departments weighted equally)"
       />
     ),
     caption:
-      "Based on the Areas of Research Interest published by UK government bodies and the Learning Agendas published by US federal agencies. Each priority can fall into up to three fields, so the bars add up to more than 100%.", // [CONFIGURABLE_TEXT]
+      "Based on the Areas of Research Interest published by UK government bodies and the Learning Agendas published by US federal agencies. Every department or agency counts equally, however many priorities it lists. Each priority can fall into up to three fields, so the bars add up to more than 100%.", // [CONFIGURABLE_TEXT]
   },
   {
     id: "ari-topics",
@@ -263,25 +265,44 @@ const ALL_GRAPHS = [
       <SummaryBarGraph
         chart={data.charts.topics}
         unit="research priorities"
-        axisLabel="Share of research priorities"
+        axisLabel="Share of research priorities (departments weighted equally)"
       />
     ),
     caption:
-      "The 15 most common topics (two-character JEL codes). Each priority can cover up to three topics.", // [CONFIGURABLE_TEXT]
+      "The 15 most common topics (two-character JEL codes). Every department or agency counts equally, however many priorities it lists. Each priority can cover up to three topics. H8 is our label: its official JEL title is “Miscellaneous Issues”.", // [CONFIGURABLE_TEXT]
   },
   {
-    id: "overton-journals",
+    id: "overton-journal-tiers",
     tab: 5,
-    title: "Which journals' papers are cited in policy documents", // [CONFIGURABLE_TEXT]
+    title: "Who cites each journal's papers in policy documents", // [CONFIGURABLE_TEXT]
     component: (data) => (
-      <SummaryBarGraph
-        chart={data.charts.journals}
+      <TierStackedGraph
+        chart={data.charts.journal_tiers}
         unit="papers"
         axisLabel="Share of papers cited at least once"
+        totalLabel="Cited by any policy body"
+        top={25} // [EDITABLE_VALUE]: journals shown before "Show all"
+        barsName="journals"
       />
     ),
     caption:
-      "Share of papers published in 2016–2021 that at least one policy document has cited. Choose who is doing the citing.", // [CONFIGURABLE_TEXT]
+      "Share of papers published in 2016–2021 that at least one policy document has cited. Covers 101 leading economics journals, starting with the 25 with the highest share. Each paper is counted once, under the first type of organisation in the legend that has cited it. For example, papers under “Central banks” have been cited by a central bank but not by a government, legislature or court.", // [CONFIGURABLE_TEXT]
+  },
+  {
+    id: "overton-readability",
+    tab: 5,
+    title: "Are papers with more readable abstracts cited more in policy?", // [CONFIGURABLE_TEXT]
+    component: (data) => (
+      <BinnedScatter
+        chart={data.charts.readability}
+        unit="papers"
+        xLabel="Readability of abstract (Flesch reading ease; higher = easier to read)"
+        yLabel="Share of papers cited at least once"
+        yDomain={[40, 90]}
+      />
+    ),
+    caption:
+      "Papers published in 2016–2021, grouped by how easy their abstract is to read. Each dot shows the share of papers in the group that at least one policy document has cited, adjusted so that papers are compared with others from the same journal and year and on the same topic. The line is the linear fit across all papers. Topics come from OpenAlex. The vertical axis starts at 40%. Papers without a usable abstract, more than half of the total, are left out.", // [CONFIGURABLE_TEXT]
   },
   {
     id: "overton-years",
@@ -305,11 +326,11 @@ const ALL_GRAPHS = [
       <SummaryBarGraph
         chart={data.charts.fields}
         unit="statements"
-        axisLabel="Share of statements"
+        axisLabel="Share of statements (departments weighted equally)"
       />
     ),
     caption:
-      "Statements on economic policy by the heads of UK ministerial departments and US federal agencies, July 2026. Each statement can fall into up to three fields.", // [CONFIGURABLE_TEXT]
+      "Pilot data: one month only (July 2026), so these results are preliminary. Statements on economic policy by the heads of UK ministerial departments and US federal agencies. Every department counts equally, however many statements it made. Each statement can fall into up to three fields, so the bars add up to more than 100%.", // [CONFIGURABLE_TEXT]
   },
   {
     id: "speeches-topics",
@@ -319,11 +340,11 @@ const ALL_GRAPHS = [
       <SummaryBarGraph
         chart={data.charts.topics}
         unit="statements"
-        axisLabel="Share of statements"
+        axisLabel="Share of statements (departments weighted equally)"
       />
     ),
     caption:
-      "The 15 most common topics (two-character JEL codes), July 2026. Each statement can cover up to three topics.", // [CONFIGURABLE_TEXT]
+      "Pilot data: one month only (July 2026), so these results are preliminary. The 15 most common topics (two-character JEL codes). Every department counts equally, however many statements it made. Each statement can cover up to three topics. H8 is our label: its official JEL title is “Miscellaneous Issues”.", // [CONFIGURABLE_TEXT]
   },
 ];
 

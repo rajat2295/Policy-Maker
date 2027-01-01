@@ -14,6 +14,7 @@ import {
  * [COMPONENT_DESCRIPTION]: Horizontal bars for data that have already been
  * summarised by the scripts in data-build/ (ARIs, speeches, Overton).
  * If the chart has several groups (e.g. UK and US), buttons switch between them.
+ * If a group has `departments`, its shares count every department equally.
  */
 export const SummaryBarGraph = ({
   chart, // { groups: { "UK government": { n, bars: [{ name, count, percentage }] } } }
@@ -25,7 +26,7 @@ export const SummaryBarGraph = ({
   if (!groupNames.length)
     return <p className="p-4 text-gray-500">No data available</p>;
 
-  const { n, bars } = chart.groups[group];
+  const { n, bars, departments } = chart.groups[group];
   const largest = Math.max(
     ...groupNames.flatMap((g) => chart.groups[g].bars.map((b) => b.percentage)),
   );
@@ -53,6 +54,7 @@ export const SummaryBarGraph = ({
           ))}
         <span className="text-sm text-gray-600">
           n = {n.toLocaleString("en-GB")} {unit}
+          {departments && ` from ${departments} departments`}
         </span>
       </div>
       <ResponsiveContainer width="100%" height={bars.length * 38 + 60}>
@@ -89,10 +91,22 @@ export const SummaryBarGraph = ({
               return (
                 <div className="max-w-xs bg-white border border-gray-200 rounded-lg shadow p-3 text-sm text-gray-900">
                   <div className="font-medium">{bar.name}</div>
-                  <div>
-                    {bar.percentage}% ({bar.count.toLocaleString("en-GB")} of{" "}
-                    {(bar.n ?? n).toLocaleString("en-GB")} {unit})
-                  </div>
+                  {departments ? (
+                    <>
+                      <div>
+                        {bar.percentage}% with departments weighted equally
+                      </div>
+                      <div>
+                        {bar.count.toLocaleString("en-GB")} of{" "}
+                        {n.toLocaleString("en-GB")} {unit} before weighting
+                      </div>
+                    </>
+                  ) : (
+                    <div>
+                      {bar.percentage}% ({bar.count.toLocaleString("en-GB")} of{" "}
+                      {(bar.n ?? n).toLocaleString("en-GB")} {unit})
+                    </div>
+                  )}
                 </div>
               );
             }}

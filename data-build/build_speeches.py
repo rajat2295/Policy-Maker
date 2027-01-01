@@ -18,10 +18,17 @@ df["group"] = df.url.str.contains(r"\.gov\.uk/", regex=True).map(
 def codes(col):
     return col.str.findall(r"(?:^|; )([A-Z]\d?) — ").tolist()
 
+# Every department counts equally. Otherwise the few that made most of the
+# statements (e.g. 51 of the 139 US ones are from the State Department) would
+# decide the results.
 titles = jel_titles()
 fields, topics = {}, {}
 for label, part in df.groupby("group"):
-    fields[label] = share_bars(codes(part.jel_major_categories), titles)
-    topics[label] = share_bars(codes(part.jel_subcategories), titles, top=15)
+    fields[label] = share_bars(
+        codes(part.jel_major_categories), titles, departments=part.agency
+    )
+    topics[label] = share_bars(
+        codes(part.jel_subcategories), titles, top=15, departments=part.agency
+    )
 
 write("speeches", INPUT, {"fields": {"groups": fields}, "topics": {"groups": topics}})

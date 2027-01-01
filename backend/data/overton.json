@@ -1,961 +1,2219 @@
 {
  "source": "overton",
- "built": "2026-12-29",
+ "built": "2027-01-01",
  "input_file": "papers_coded_cited.csv",
  "charts": {
-  "journals": {
+  "years": {
    "groups": {
     "Any policy body": {
-     "n": 9701,
+     "n": 82962,
      "bars": [
       {
-       "name": "American Economic Journal Applied Economics",
-       "count": 245,
-       "n": 257,
-       "percentage": 95.3
+       "name": "2016",
+       "count": 3985,
+       "n": 7072,
+       "percentage": 56.3
       },
       {
-       "name": "The Quarterly Journal of Economics",
-       "count": 252,
-       "n": 271,
-       "percentage": 93.0
+       "name": "2017",
+       "count": 4311,
+       "n": 7769,
+       "percentage": 55.5
       },
       {
-       "name": "The Journal of Economic Perspectives",
-       "count": 234,
-       "n": 258,
-       "percentage": 90.7
+       "name": "2018",
+       "count": 4317,
+       "n": 7835,
+       "percentage": 55.1
       },
       {
-       "name": "American Economic Journal Macroeconomics",
-       "count": 205,
-       "n": 227,
-       "percentage": 90.3
+       "name": "2019",
+       "count": 3987,
+       "n": 7558,
+       "percentage": 52.8
       },
       {
-       "name": "Journal of Monetary Economics",
-       "count": 409,
-       "n": 484,
-       "percentage": 84.5
+       "name": "2020",
+       "count": 4090,
+       "n": 8074,
+       "percentage": 50.7
       },
       {
-       "name": "The Review of Economics and Statistics",
-       "count": 504,
-       "n": 607,
-       "percentage": 83.0
+       "name": "2021",
+       "count": 4020,
+       "n": 8680,
+       "percentage": 46.3
       },
       {
-       "name": "American Economic Review",
-       "count": 797,
-       "n": 982,
-       "percentage": 81.2
+       "name": "2022",
+       "count": 3538,
+       "n": 8610,
+       "percentage": 41.1
       },
       {
-       "name": "Annual Review of Economics",
-       "count": 128,
-       "n": 159,
-       "percentage": 80.5
+       "name": "2023",
+       "count": 3124,
+       "n": 8697,
+       "percentage": 35.9
       },
       {
-       "name": "Journal of Labor Economics",
-       "count": 226,
-       "n": 294,
-       "percentage": 76.9
+       "name": "2024",
+       "count": 2557,
+       "n": 9132,
+       "percentage": 28.0
       },
       {
-       "name": "The Review of Economic Studies",
-       "count": 350,
-       "n": 473,
-       "percentage": 74.0
-      },
-      {
-       "name": "Journal of the European Economic Association",
-       "count": 262,
-       "n": 357,
-       "percentage": 73.4
-      },
-      {
-       "name": "Review of Financial Studies",
-       "count": 578,
-       "n": 827,
-       "percentage": 69.9
-      },
-      {
-       "name": "Journal of Financial Economics",
-       "count": 657,
-       "n": 970,
-       "percentage": 67.7
-      },
-      {
-       "name": "Journal of Political Economy",
-       "count": 363,
-       "n": 547,
-       "percentage": 66.4
-      },
-      {
-       "name": "The Journal of Finance",
-       "count": 325,
-       "n": 517,
-       "percentage": 62.9
-      },
-      {
-       "name": "AEA Papers and Proceedings",
-       "count": 328,
-       "n": 536,
-       "percentage": 61.2
-      },
-      {
-       "name": "Econometrica",
-       "count": 224,
-       "n": 445,
-       "percentage": 50.3
-      },
-      {
-       "name": "Journal of Economic Literature",
-       "count": 109,
-       "n": 219,
-       "percentage": 49.8
-      },
-      {
-       "name": "Journal of Econometrics",
-       "count": 295,
-       "n": 1011,
-       "percentage": 29.2
-      },
-      {
-       "name": "Journal of Accounting and Economics",
-       "count": 75,
-       "n": 260,
-       "percentage": 28.8
+       "name": "2025",
+       "count": 1838,
+       "n": 9535,
+       "percentage": 19.3
       }
      ]
     },
     "Governments and legislatures": {
-     "n": 9701,
+     "n": 82962,
      "bars": [
       {
-       "name": "The Quarterly Journal of Economics",
-       "count": 204,
-       "n": 271,
-       "percentage": 75.3
+       "name": "2016",
+       "count": 2399,
+       "n": 7072,
+       "percentage": 33.9
       },
       {
-       "name": "The Journal of Economic Perspectives",
-       "count": 191,
-       "n": 258,
-       "percentage": 74.0
+       "name": "2017",
+       "count": 2490,
+       "n": 7769,
+       "percentage": 32.1
       },
       {
-       "name": "American Economic Journal Applied Economics",
-       "count": 168,
-       "n": 257,
-       "percentage": 65.4
+       "name": "2018",
+       "count": 2505,
+       "n": 7835,
+       "percentage": 32.0
       },
       {
-       "name": "American Economic Review",
-       "count": 582,
-       "n": 982,
-       "percentage": 59.3
-      },
-      {
-       "name": "American Economic Journal Macroeconomics",
-       "count": 134,
-       "n": 227,
-       "percentage": 59.0
-      },
-      {
-       "name": "Journal of Labor Economics",
-       "count": 172,
-       "n": 294,
-       "percentage": 58.5
-      },
-      {
-       "name": "Journal of Monetary Economics",
-       "count": 279,
-       "n": 484,
-       "percentage": 57.6
-      },
-      {
-       "name": "Annual Review of Economics",
-       "count": 89,
-       "n": 159,
-       "percentage": 56.0
-      },
-      {
-       "name": "The Review of Economics and Statistics",
-       "count": 310,
-       "n": 607,
-       "percentage": 51.1
-      },
-      {
-       "name": "The Review of Economic Studies",
-       "count": 221,
-       "n": 473,
-       "percentage": 46.7
-      },
-      {
-       "name": "Journal of Political Economy",
-       "count": 252,
-       "n": 547,
-       "percentage": 46.1
-      },
-      {
-       "name": "Journal of the European Economic Association",
-       "count": 158,
-       "n": 357,
-       "percentage": 44.3
-      },
-      {
-       "name": "Journal of Financial Economics",
-       "count": 368,
-       "n": 970,
-       "percentage": 37.9
-      },
-      {
-       "name": "Review of Financial Studies",
-       "count": 305,
-       "n": 827,
-       "percentage": 36.9
-      },
-      {
-       "name": "AEA Papers and Proceedings",
-       "count": 192,
-       "n": 536,
-       "percentage": 35.8
-      },
-      {
-       "name": "The Journal of Finance",
-       "count": 184,
-       "n": 517,
-       "percentage": 35.6
-      },
-      {
-       "name": "Journal of Economic Literature",
-       "count": 75,
-       "n": 219,
-       "percentage": 34.2
-      },
-      {
-       "name": "Econometrica",
-       "count": 132,
-       "n": 445,
+       "name": "2019",
+       "count": 2247,
+       "n": 7558,
        "percentage": 29.7
       },
       {
-       "name": "Journal of Accounting and Economics",
-       "count": 41,
-       "n": 260,
-       "percentage": 15.8
+       "name": "2020",
+       "count": 2098,
+       "n": 8074,
+       "percentage": 26.0
       },
       {
-       "name": "Journal of Econometrics",
-       "count": 116,
-       "n": 1011,
-       "percentage": 11.5
+       "name": "2021",
+       "count": 1944,
+       "n": 8680,
+       "percentage": 22.4
+      },
+      {
+       "name": "2022",
+       "count": 1639,
+       "n": 8610,
+       "percentage": 19.0
+      },
+      {
+       "name": "2023",
+       "count": 1342,
+       "n": 8697,
+       "percentage": 15.4
+      },
+      {
+       "name": "2024",
+       "count": 983,
+       "n": 9132,
+       "percentage": 10.8
+      },
+      {
+       "name": "2025",
+       "count": 608,
+       "n": 9535,
+       "percentage": 6.4
       }
      ]
     },
     "Central banks": {
-     "n": 9701,
+     "n": 82962,
      "bars": [
       {
-       "name": "American Economic Journal Macroeconomics",
-       "count": 183,
-       "n": 227,
-       "percentage": 80.6
+       "name": "2016",
+       "count": 1817,
+       "n": 7072,
+       "percentage": 25.7
       },
       {
-       "name": "Journal of Monetary Economics",
-       "count": 380,
-       "n": 484,
-       "percentage": 78.5
+       "name": "2017",
+       "count": 1791,
+       "n": 7769,
+       "percentage": 23.1
       },
       {
-       "name": "The Quarterly Journal of Economics",
-       "count": 197,
-       "n": 271,
-       "percentage": 72.7
+       "name": "2018",
+       "count": 1918,
+       "n": 7835,
+       "percentage": 24.5
       },
       {
-       "name": "The Journal of Economic Perspectives",
-       "count": 157,
-       "n": 258,
-       "percentage": 60.9
+       "name": "2019",
+       "count": 1706,
+       "n": 7558,
+       "percentage": 22.6
       },
       {
-       "name": "Review of Financial Studies",
-       "count": 461,
-       "n": 827,
-       "percentage": 55.7
+       "name": "2020",
+       "count": 1740,
+       "n": 8074,
+       "percentage": 21.6
       },
       {
-       "name": "The Journal of Finance",
-       "count": 288,
-       "n": 517,
-       "percentage": 55.7
+       "name": "2021",
+       "count": 1702,
+       "n": 8680,
+       "percentage": 19.6
       },
       {
-       "name": "American Economic Review",
-       "count": 532,
-       "n": 982,
-       "percentage": 54.2
+       "name": "2022",
+       "count": 1423,
+       "n": 8610,
+       "percentage": 16.5
       },
       {
-       "name": "The Review of Economic Studies",
-       "count": 256,
-       "n": 473,
-       "percentage": 54.1
+       "name": "2023",
+       "count": 1255,
+       "n": 8697,
+       "percentage": 14.4
       },
       {
-       "name": "Journal of Financial Economics",
-       "count": 495,
-       "n": 970,
-       "percentage": 51.0
+       "name": "2024",
+       "count": 995,
+       "n": 9132,
+       "percentage": 10.9
       },
       {
-       "name": "Annual Review of Economics",
-       "count": 74,
-       "n": 159,
-       "percentage": 46.5
-      },
-      {
-       "name": "Journal of Political Economy",
-       "count": 248,
-       "n": 547,
-       "percentage": 45.3
-      },
-      {
-       "name": "The Review of Economics and Statistics",
-       "count": 262,
-       "n": 607,
-       "percentage": 43.2
-      },
-      {
-       "name": "American Economic Journal Applied Economics",
-       "count": 103,
-       "n": 257,
-       "percentage": 40.1
-      },
-      {
-       "name": "Journal of the European Economic Association",
-       "count": 143,
-       "n": 357,
-       "percentage": 40.1
-      },
-      {
-       "name": "Econometrica",
-       "count": 165,
-       "n": 445,
-       "percentage": 37.1
-      },
-      {
-       "name": "Journal of Labor Economics",
-       "count": 107,
-       "n": 294,
-       "percentage": 36.4
-      },
-      {
-       "name": "Journal of Economic Literature",
-       "count": 62,
-       "n": 219,
-       "percentage": 28.3
-      },
-      {
-       "name": "AEA Papers and Proceedings",
-       "count": 149,
-       "n": 536,
-       "percentage": 27.8
-      },
-      {
-       "name": "Journal of Econometrics",
-       "count": 206,
-       "n": 1011,
-       "percentage": 20.4
-      },
-      {
-       "name": "Journal of Accounting and Economics",
-       "count": 30,
-       "n": 260,
-       "percentage": 11.5
+       "name": "2025",
+       "count": 647,
+       "n": 9535,
+       "percentage": 6.8
       }
      ]
     },
     "International organisations": {
-     "n": 9701,
+     "n": 82962,
      "bars": [
       {
-       "name": "The Quarterly Journal of Economics",
-       "count": 215,
-       "n": 271,
-       "percentage": 79.3
-      },
-      {
-       "name": "The Journal of Economic Perspectives",
-       "count": 190,
-       "n": 258,
-       "percentage": 73.6
-      },
-      {
-       "name": "American Economic Journal Applied Economics",
-       "count": 183,
-       "n": 257,
-       "percentage": 71.2
-      },
-      {
-       "name": "American Economic Review",
-       "count": 604,
-       "n": 982,
-       "percentage": 61.5
-      },
-      {
-       "name": "Annual Review of Economics",
-       "count": 97,
-       "n": 159,
-       "percentage": 61.0
-      },
-      {
-       "name": "American Economic Journal Macroeconomics",
-       "count": 136,
-       "n": 227,
-       "percentage": 59.9
-      },
-      {
-       "name": "The Review of Economics and Statistics",
-       "count": 328,
-       "n": 607,
-       "percentage": 54.0
-      },
-      {
-       "name": "Journal of the European Economic Association",
-       "count": 185,
-       "n": 357,
-       "percentage": 51.8
-      },
-      {
-       "name": "Journal of Monetary Economics",
-       "count": 247,
-       "n": 484,
-       "percentage": 51.0
-      },
-      {
-       "name": "Journal of Labor Economics",
-       "count": 143,
-       "n": 294,
-       "percentage": 48.6
-      },
-      {
-       "name": "The Review of Economic Studies",
-       "count": 223,
-       "n": 473,
-       "percentage": 47.1
-      },
-      {
-       "name": "Journal of Political Economy",
-       "count": 254,
-       "n": 547,
-       "percentage": 46.4
-      },
-      {
-       "name": "Journal of Economic Literature",
-       "count": 78,
-       "n": 219,
-       "percentage": 35.6
-      },
-      {
-       "name": "AEA Papers and Proceedings",
-       "count": 182,
-       "n": 536,
-       "percentage": 34.0
-      },
-      {
-       "name": "Review of Financial Studies",
-       "count": 278,
-       "n": 827,
-       "percentage": 33.6
-      },
-      {
-       "name": "Journal of Financial Economics",
-       "count": 316,
-       "n": 970,
+       "name": "2016",
+       "count": 2306,
+       "n": 7072,
        "percentage": 32.6
       },
       {
-       "name": "Econometrica",
-       "count": 140,
-       "n": 445,
-       "percentage": 31.5
+       "name": "2017",
+       "count": 2530,
+       "n": 7769,
+       "percentage": 32.6
       },
       {
-       "name": "The Journal of Finance",
-       "count": 162,
-       "n": 517,
-       "percentage": 31.3
+       "name": "2018",
+       "count": 2491,
+       "n": 7835,
+       "percentage": 31.8
       },
       {
-       "name": "Journal of Econometrics",
-       "count": 71,
-       "n": 1011,
-       "percentage": 7.0
+       "name": "2019",
+       "count": 2278,
+       "n": 7558,
+       "percentage": 30.1
       },
       {
-       "name": "Journal of Accounting and Economics",
-       "count": 18,
-       "n": 260,
-       "percentage": 6.9
+       "name": "2020",
+       "count": 2316,
+       "n": 8074,
+       "percentage": 28.7
+      },
+      {
+       "name": "2021",
+       "count": 2223,
+       "n": 8680,
+       "percentage": 25.6
+      },
+      {
+       "name": "2022",
+       "count": 1805,
+       "n": 8610,
+       "percentage": 21.0
+      },
+      {
+       "name": "2023",
+       "count": 1524,
+       "n": 8697,
+       "percentage": 17.5
+      },
+      {
+       "name": "2024",
+       "count": 1195,
+       "n": 9132,
+       "percentage": 13.1
+      },
+      {
+       "name": "2025",
+       "count": 681,
+       "n": 9535,
+       "percentage": 7.1
       }
      ]
     },
     "Think tanks and NGOs": {
-     "n": 9701,
+     "n": 82962,
      "bars": [
       {
-       "name": "The Journal of Economic Perspectives",
-       "count": 208,
-       "n": 258,
-       "percentage": 80.6
+       "name": "2016",
+       "count": 2189,
+       "n": 7072,
+       "percentage": 31.0
       },
       {
-       "name": "American Economic Journal Applied Economics",
-       "count": 207,
-       "n": 257,
-       "percentage": 80.5
+       "name": "2017",
+       "count": 2458,
+       "n": 7769,
+       "percentage": 31.6
       },
       {
-       "name": "The Quarterly Journal of Economics",
-       "count": 215,
-       "n": 271,
-       "percentage": 79.3
+       "name": "2018",
+       "count": 2328,
+       "n": 7835,
+       "percentage": 29.7
       },
       {
-       "name": "American Economic Review",
-       "count": 607,
-       "n": 982,
-       "percentage": 61.8
+       "name": "2019",
+       "count": 2147,
+       "n": 7558,
+       "percentage": 28.4
       },
       {
-       "name": "Annual Review of Economics",
-       "count": 91,
-       "n": 159,
-       "percentage": 57.2
+       "name": "2020",
+       "count": 2114,
+       "n": 8074,
+       "percentage": 26.2
       },
       {
-       "name": "Journal of Labor Economics",
-       "count": 163,
-       "n": 294,
-       "percentage": 55.4
+       "name": "2021",
+       "count": 1999,
+       "n": 8680,
+       "percentage": 23.0
       },
       {
-       "name": "The Review of Economics and Statistics",
-       "count": 327,
-       "n": 607,
-       "percentage": 53.9
+       "name": "2022",
+       "count": 1727,
+       "n": 8610,
+       "percentage": 20.1
       },
       {
-       "name": "Journal of Political Economy",
-       "count": 261,
-       "n": 547,
-       "percentage": 47.7
+       "name": "2023",
+       "count": 1425,
+       "n": 8697,
+       "percentage": 16.4
       },
       {
-       "name": "Journal of the European Economic Association",
-       "count": 169,
-       "n": 357,
-       "percentage": 47.3
+       "name": "2024",
+       "count": 1090,
+       "n": 9132,
+       "percentage": 11.9
       },
       {
-       "name": "American Economic Journal Macroeconomics",
-       "count": 104,
-       "n": 227,
-       "percentage": 45.8
-      },
-      {
-       "name": "The Review of Economic Studies",
-       "count": 207,
-       "n": 473,
-       "percentage": 43.8
-      },
-      {
-       "name": "Journal of Economic Literature",
-       "count": 92,
-       "n": 219,
-       "percentage": 42.0
-      },
-      {
-       "name": "Journal of Monetary Economics",
-       "count": 200,
-       "n": 484,
-       "percentage": 41.3
-      },
-      {
-       "name": "AEA Papers and Proceedings",
-       "count": 211,
-       "n": 536,
-       "percentage": 39.4
-      },
-      {
-       "name": "Econometrica",
-       "count": 136,
-       "n": 445,
-       "percentage": 30.6
-      },
-      {
-       "name": "Review of Financial Studies",
-       "count": 232,
-       "n": 827,
-       "percentage": 28.1
-      },
-      {
-       "name": "The Journal of Finance",
-       "count": 136,
-       "n": 517,
-       "percentage": 26.3
-      },
-      {
-       "name": "Journal of Financial Economics",
-       "count": 244,
-       "n": 970,
-       "percentage": 25.2
-      },
-      {
-       "name": "Journal of Accounting and Economics",
-       "count": 27,
-       "n": 260,
-       "percentage": 10.4
-      },
-      {
-       "name": "Journal of Econometrics",
-       "count": 75,
-       "n": 1011,
-       "percentage": 7.4
+       "name": "2025",
+       "count": 691,
+       "n": 9535,
+       "percentage": 7.2
       }
      ]
     }
    }
   },
-  "years": {
+  "journal_tiers": {
+   "n": 46988,
+   "tiers": [
+    "Governments, legislatures and courts",
+    "Central banks",
+    "International organisations",
+    "Think tanks and NGOs"
+   ],
+   "bars": [
+    {
+     "name": "American Economic Journal: Applied Economics",
+     "n": 254,
+     "total": 95.3,
+     "shares": [
+      66.9,
+      7.5,
+      15.7,
+      5.1
+     ],
+     "counts": [
+      170,
+      19,
+      40,
+      13
+     ]
+    },
+    {
+     "name": "American Economic Journal: Economic Policy",
+     "n": 297,
+     "total": 94.6,
+     "shares": [
+      73.7,
+      9.1,
+      7.1,
+      4.7
+     ],
+     "counts": [
+      219,
+      27,
+      21,
+      14
+     ]
+    },
+    {
+     "name": "The Quarterly Journal of Economics",
+     "n": 267,
+     "total": 93.3,
+     "shares": [
+      74.5,
+      10.5,
+      6.4,
+      1.9
+     ],
+     "counts": [
+      199,
+      28,
+      17,
+      5
+     ]
+    },
+    {
+     "name": "American Economic Journal: Macroeconomics",
+     "n": 225,
+     "total": 92.0,
+     "shares": [
+      58.7,
+      27.6,
+      4.0,
+      1.8
+     ],
+     "counts": [
+      132,
+      62,
+      9,
+      4
+     ]
+    },
+    {
+     "name": "The World Bank Research Observer",
+     "n": 59,
+     "total": 91.5,
+     "shares": [
+      55.9,
+      1.7,
+      32.2,
+      1.7
+     ],
+     "counts": [
+      33,
+      1,
+      19,
+      1
+     ]
+    },
+    {
+     "name": "The Journal of Economic Perspectives",
+     "n": 257,
+     "total": 90.7,
+     "shares": [
+      74.3,
+      8.2,
+      3.9,
+      4.3
+     ],
+     "counts": [
+      191,
+      21,
+      10,
+      11
+     ]
+    },
+    {
+     "name": "The Review of Economics and Statistics",
+     "n": 396,
+     "total": 87.6,
+     "shares": [
+      58.3,
+      11.9,
+      11.1,
+      6.3
+     ],
+     "counts": [
+      231,
+      47,
+      44,
+      25
+     ]
+    },
+    {
+     "name": "The World Bank Economic Review",
+     "n": 231,
+     "total": 86.1,
+     "shares": [
+      25.1,
+      3.9,
+      53.2,
+      3.9
+     ],
+     "counts": [
+      58,
+      9,
+      123,
+      9
+     ]
+    },
+    {
+     "name": "Journal of Development Economics",
+     "n": 610,
+     "total": 85.7,
+     "shares": [
+      26.2,
+      10.2,
+      42.1,
+      7.2
+     ],
+     "counts": [
+      160,
+      62,
+      257,
+      44
+     ]
+    },
+    {
+     "name": "IMF Economic Review",
+     "n": 140,
+     "total": 85.7,
+     "shares": [
+      52.1,
+      17.9,
+      15.7,
+      0.0
+     ],
+     "counts": [
+      73,
+      25,
+      22,
+      0
+     ]
+    },
+    {
+     "name": "Journal of International Economics",
+     "n": 524,
+     "total": 85.1,
+     "shares": [
+      45.0,
+      25.2,
+      11.6,
+      3.2
+     ],
+     "counts": [
+      236,
+      132,
+      61,
+      17
+     ]
+    },
+    {
+     "name": "Journal of Monetary Economics",
+     "n": 475,
+     "total": 84.6,
+     "shares": [
+      57.9,
+      23.8,
+      2.1,
+      0.8
+     ],
+     "counts": [
+      275,
+      113,
+      10,
+      4
+     ]
+    },
+    {
+     "name": "The Journal of Human Resources",
+     "n": 335,
+     "total": 82.4,
+     "shares": [
+      51.0,
+      9.3,
+      14.9,
+      7.2
+     ],
+     "counts": [
+      171,
+      31,
+      50,
+      24
+     ]
+    },
+    {
+     "name": "American Economic Review",
+     "n": 959,
+     "total": 82.1,
+     "shares": [
+      60.0,
+      10.3,
+      7.5,
+      4.3
+     ],
+     "counts": [
+      575,
+      99,
+      72,
+      41
+     ]
+    },
+    {
+     "name": "Review of Environmental Economics and Policy",
+     "n": 122,
+     "total": 82.0,
+     "shares": [
+      63.1,
+      0.8,
+      13.9,
+      4.1
+     ],
+     "counts": [
+      77,
+      1,
+      17,
+      5
+     ]
+    },
+    {
+     "name": "Annual Review of Economics",
+     "n": 157,
+     "total": 80.3,
+     "shares": [
+      56.1,
+      11.5,
+      8.9,
+      3.8
+     ],
+     "counts": [
+      88,
+      18,
+      14,
+      6
+     ]
+    },
+    {
+     "name": "World Development",
+     "n": 1872,
+     "total": 79.3,
+     "shares": [
+      31.2,
+      2.6,
+      35.7,
+      9.8
+     ],
+     "counts": [
+      584,
+      49,
+      668,
+      184
+     ]
+    },
+    {
+     "name": "Journal of Labor Economics",
+     "n": 289,
+     "total": 77.2,
+     "shares": [
+      58.5,
+      8.0,
+      5.5,
+      5.2
+     ],
+     "counts": [
+      169,
+      23,
+      16,
+      15
+     ]
+    },
+    {
+     "name": "The Review of Economic Studies",
+     "n": 463,
+     "total": 76.2,
+     "shares": [
+      47.3,
+      19.0,
+      6.7,
+      3.2
+     ],
+     "counts": [
+      219,
+      88,
+      31,
+      15
+     ]
+    },
+    {
+     "name": "Journal of Financial Intermediation",
+     "n": 168,
+     "total": 76.2,
+     "shares": [
+      39.9,
+      32.7,
+      2.4,
+      1.2
+     ],
+     "counts": [
+      67,
+      55,
+      4,
+      2
+     ]
+    },
+    {
+     "name": "Labour Economics",
+     "n": 565,
+     "total": 75.6,
+     "shares": [
+      52.2,
+      5.7,
+      11.9,
+      5.8
+     ],
+     "counts": [
+      295,
+      32,
+      67,
+      33
+     ]
+    },
+    {
+     "name": "Journal of the European Economic Association",
+     "n": 356,
+     "total": 75.6,
+     "shares": [
+      45.5,
+      13.5,
+      11.0,
+      5.6
+     ],
+     "counts": [
+      162,
+      48,
+      39,
+      20
+     ]
+    },
+    {
+     "name": "Journal of the Association of Environmental and Resource Economists",
+     "n": 228,
+     "total": 75.4,
+     "shares": [
+      51.3,
+      4.4,
+      14.0,
+      5.7
+     ],
+     "counts": [
+      117,
+      10,
+      32,
+      13
+     ]
+    },
+    {
+     "name": "Economic Policy",
+     "n": 122,
+     "total": 75.4,
+     "shares": [
+      59.8,
+      6.6,
+      7.4,
+      1.6
+     ],
+     "counts": [
+      73,
+      8,
+      9,
+      2
+     ]
+    },
+    {
+     "name": "Journal of Public Economics",
+     "n": 726,
+     "total": 74.4,
+     "shares": [
+      50.0,
+      7.0,
+      10.7,
+      6.6
+     ],
+     "counts": [
+      363,
+      51,
+      78,
+      48
+     ]
+    },
+    {
+     "name": "Journal of Urban Economics",
+     "n": 310,
+     "total": 74.2,
+     "shares": [
+      51.9,
+      6.8,
+      10.3,
+      5.2
+     ],
+     "counts": [
+      161,
+      21,
+      32,
+      16
+     ]
+    },
+    {
+     "name": "Journal of Environmental Economics and Management",
+     "n": 524,
+     "total": 72.9,
+     "shares": [
+      48.5,
+      4.0,
+      14.9,
+      5.5
+     ],
+     "counts": [
+      254,
+      21,
+      78,
+      29
+     ]
+    },
+    {
+     "name": "Annual Review of Resource Economics",
+     "n": 144,
+     "total": 72.2,
+     "shares": [
+      47.9,
+      1.4,
+      16.7,
+      6.2
+     ],
+     "counts": [
+      69,
+      2,
+      24,
+      9
+     ]
+    },
+    {
+     "name": "Economic Development and Cultural Change",
+     "n": 248,
+     "total": 72.2,
+     "shares": [
+      15.7,
+      2.4,
+      47.2,
+      6.9
+     ],
+     "counts": [
+      39,
+      6,
+      117,
+      17
+     ]
+    },
+    {
+     "name": "Review of Financial Studies",
+     "n": 804,
+     "total": 71.9,
+     "shares": [
+      38.2,
+      28.7,
+      3.1,
+      1.9
+     ],
+     "counts": [
+      307,
+      231,
+      25,
+      15
+     ]
+    },
+    {
+     "name": "Journal of Money, Credit and Banking",
+     "n": 483,
+     "total": 69.2,
+     "shares": [
+      38.3,
+      26.1,
+      3.1,
+      1.7
+     ],
+     "counts": [
+      185,
+      126,
+      15,
+      8
+     ]
+    },
+    {
+     "name": "The Economic Journal",
+     "n": 665,
+     "total": 68.9,
+     "shares": [
+      37.3,
+      10.5,
+      13.2,
+      7.8
+     ],
+     "counts": [
+      248,
+      70,
+      88,
+      52
+     ]
+    },
+    {
+     "name": "Annual Review of Financial Economics",
+     "n": 93,
+     "total": 68.8,
+     "shares": [
+      48.4,
+      15.1,
+      4.3,
+      1.1
+     ],
+     "counts": [
+      45,
+      14,
+      4,
+      1
+     ]
+    },
+    {
+     "name": "Journal of Financial Economics",
+     "n": 963,
+     "total": 68.6,
+     "shares": [
+      38.2,
+      24.4,
+      3.9,
+      2.1
+     ],
+     "counts": [
+      368,
+      235,
+      38,
+      20
+     ]
+    },
+    {
+     "name": "Journal of Political Economy",
+     "n": 542,
+     "total": 68.1,
+     "shares": [
+      48.3,
+      11.8,
+      3.7,
+      4.2
+     ],
+     "counts": [
+      262,
+      64,
+      20,
+      23
+     ]
+    },
+    {
+     "name": "Journal of Population Economics",
+     "n": 271,
+     "total": 67.5,
+     "shares": [
+      38.7,
+      2.2,
+      19.2,
+      7.4
+     ],
+     "counts": [
+      105,
+      6,
+      52,
+      20
+     ]
+    },
+    {
+     "name": "The Journal of Finance",
+     "n": 539,
+     "total": 66.2,
+     "shares": [
+      38.6,
+      24.9,
+      1.9,
+      0.9
+     ],
+     "counts": [
+      208,
+      134,
+      10,
+      5
+     ]
+    },
+    {
+     "name": "Journal of Economic Geography",
+     "n": 271,
+     "total": 64.9,
+     "shares": [
+      39.5,
+      5.9,
+      13.7,
+      5.9
+     ],
+     "counts": [
+      107,
+      16,
+      37,
+      16
+     ]
+    },
+    {
+     "name": "Review of Economic Dynamics",
+     "n": 354,
+     "total": 64.4,
+     "shares": [
+      25.1,
+      31.6,
+      5.1,
+      2.5
+     ],
+     "counts": [
+      89,
+      112,
+      18,
+      9
+     ]
+    },
+    {
+     "name": "Journal of Economic Growth",
+     "n": 75,
+     "total": 64.0,
+     "shares": [
+      20.0,
+      10.7,
+      24.0,
+      9.3
+     ],
+     "counts": [
+      15,
+      8,
+      18,
+      7
+     ]
+    },
+    {
+     "name": "Journal of Financial Stability",
+     "n": 423,
+     "total": 61.5,
+     "shares": [
+      29.3,
+      22.9,
+      7.1,
+      2.1
+     ],
+     "counts": [
+      124,
+      97,
+      30,
+      9
+     ]
+    },
+    {
+     "name": "Journal of International Money and Finance",
+     "n": 752,
+     "total": 61.4,
+     "shares": [
+      27.7,
+      21.5,
+      10.1,
+      2.1
+     ],
+     "counts": [
+      208,
+      162,
+      76,
+      16
+     ]
+    },
+    {
+     "name": "AEA Papers and Proceedings",
+     "n": 536,
+     "total": 61.4,
+     "shares": [
+      35.8,
+      9.5,
+      9.5,
+      6.5
+     ],
+     "counts": [
+      192,
+      51,
+      51,
+      35
+     ]
+    },
+    {
+     "name": "Economica",
+     "n": 214,
+     "total": 60.7,
+     "shares": [
+      33.2,
+      7.5,
+      11.2,
+      8.9
+     ],
+     "counts": [
+      71,
+      16,
+      24,
+      19
+     ]
+    },
+    {
+     "name": "Journal of Economic Surveys",
+     "n": 313,
+     "total": 60.7,
+     "shares": [
+      32.3,
+      8.9,
+      11.8,
+      7.7
+     ],
+     "counts": [
+      101,
+      28,
+      37,
+      24
+     ]
+    },
+    {
+     "name": "Regional Science and Urban Economics",
+     "n": 477,
+     "total": 59.5,
+     "shares": [
+      35.6,
+      6.5,
+      10.7,
+      6.7
+     ],
+     "counts": [
+      170,
+      31,
+      51,
+      32
+     ]
+    },
+    {
+     "name": "European Economic Review",
+     "n": 934,
+     "total": 59.1,
+     "shares": [
+      33.2,
+      11.9,
+      7.9,
+      6.1
+     ],
+     "counts": [
+      310,
+      111,
+      74,
+      57
+     ]
+    },
+    {
+     "name": "Journal of Applied Econometrics",
+     "n": 355,
+     "total": 58.6,
+     "shares": [
+      32.7,
+      17.2,
+      4.5,
+      4.2
+     ],
+     "counts": [
+      116,
+      61,
+      16,
+      15
+     ]
+    },
+    {
+     "name": "Ecological Economics",
+     "n": 1828,
+     "total": 58.5,
+     "shares": [
+      37.9,
+      0.5,
+      13.5,
+      6.6
+     ],
+     "counts": [
+      692,
+      10,
+      246,
+      121
+     ]
+    },
+    {
+     "name": "Journal of Economic Literature",
+     "n": 166,
+     "total": 57.2,
+     "shares": [
+      42.8,
+      6.0,
+      5.4,
+      3.0
+     ],
+     "counts": [
+      71,
+      10,
+      9,
+      5
+     ]
+    },
+    {
+     "name": "Brookings Papers on Economic Activity",
+     "n": 180,
+     "total": 56.1,
+     "shares": [
+      43.9,
+      6.7,
+      3.3,
+      2.2
+     ],
+     "counts": [
+      79,
+      12,
+      6,
+      4
+     ]
+    },
+    {
+     "name": "Econometrica",
+     "n": 444,
+     "total": 55.9,
+     "shares": [
+      33.8,
+      13.7,
+      4.1,
+      4.3
+     ],
+     "counts": [
+      150,
+      61,
+      18,
+      19
+     ]
+    },
+    {
+     "name": "Small Business Economics",
+     "n": 842,
+     "total": 55.5,
+     "shares": [
+      38.2,
+      1.3,
+      10.0,
+      5.9
+     ],
+     "counts": [
+      322,
+      11,
+      84,
+      50
+     ]
+    },
+    {
+     "name": "Review of Finance",
+     "n": 277,
+     "total": 53.4,
+     "shares": [
+      31.0,
+      17.0,
+      3.6,
+      1.8
+     ],
+     "counts": [
+      86,
+      47,
+      10,
+      5
+     ]
+    },
+    {
+     "name": "Journal of Comparative Economics",
+     "n": 327,
+     "total": 53.2,
+     "shares": [
+      16.2,
+      6.1,
+      20.5,
+      10.4
+     ],
+     "counts": [
+      53,
+      20,
+      67,
+      34
+     ]
+    },
+    {
+     "name": "Environmental and Resource Economics",
+     "n": 593,
+     "total": 52.6,
+     "shares": [
+      34.2,
+      1.7,
+      11.6,
+      5.1
+     ],
+     "counts": [
+      203,
+      10,
+      69,
+      30
+     ]
+    },
+    {
+     "name": "International Economic Review",
+     "n": 385,
+     "total": 52.2,
+     "shares": [
+      22.6,
+      19.0,
+      5.2,
+      5.5
+     ],
+     "counts": [
+      87,
+      73,
+      20,
+      21
+     ]
+    },
+    {
+     "name": "American Journal of Agricultural Economics",
+     "n": 608,
+     "total": 52.1,
+     "shares": [
+      28.1,
+      1.8,
+      17.9,
+      4.3
+     ],
+     "counts": [
+      171,
+      11,
+      109,
+      26
+     ]
+    },
+    {
+     "name": "Journal of Global Economic Analysis",
+     "n": 83,
+     "total": 51.8,
+     "shares": [
+      34.9,
+      0.0,
+      12.0,
+      4.8
+     ],
+     "counts": [
+      29,
+      0,
+      10,
+      4
+     ]
+    },
+    {
+     "name": "Quantitative Economics",
+     "n": 224,
+     "total": 50.9,
+     "shares": [
+      28.1,
+      16.1,
+      3.1,
+      3.6
+     ],
+     "counts": [
+      63,
+      36,
+      7,
+      8
+     ]
+    },
+    {
+     "name": "The Journal of Law and Economics",
+     "n": 156,
+     "total": 50.0,
+     "shares": [
+      30.8,
+      5.1,
+      7.1,
+      7.1
+     ],
+     "counts": [
+      48,
+      8,
+      11,
+      11
+     ]
+    },
+    {
+     "name": "Scandinavian Journal of Economics",
+     "n": 275,
+     "total": 49.1,
+     "shares": [
+      32.7,
+      5.1,
+      5.8,
+      5.5
+     ],
+     "counts": [
+      90,
+      14,
+      16,
+      15
+     ]
+    },
+    {
+     "name": "The RAND Journal of Economics",
+     "n": 234,
+     "total": 47.4,
+     "shares": [
+      34.2,
+      5.1,
+      2.1,
+      6.0
+     ],
+     "counts": [
+      80,
+      12,
+      5,
+      14
+     ]
+    },
+    {
+     "name": "Journal of Economic Dynamics and Control",
+     "n": 742,
+     "total": 45.6,
+     "shares": [
+      20.5,
+      20.2,
+      2.8,
+      2.0
+     ],
+     "counts": [
+      152,
+      150,
+      21,
+      15
+     ]
+    },
+    {
+     "name": "Resource and Energy Economics",
+     "n": 250,
+     "total": 45.2,
+     "shares": [
+      27.6,
+      2.4,
+      9.6,
+      5.6
+     ],
+     "counts": [
+      69,
+      6,
+      24,
+      14
+     ]
+    },
+    {
+     "name": "Energy Economics",
+     "n": 2273,
+     "total": 42.4,
+     "shares": [
+      19.4,
+      4.5,
+      11.1,
+      7.3
+     ],
+     "counts": [
+      442,
+      102,
+      253,
+      167
+     ]
+    },
+    {
+     "name": "The Review of Asset Pricing Studies",
+     "n": 99,
+     "total": 41.4,
+     "shares": [
+      19.2,
+      17.2,
+      4.0,
+      1.0
+     ],
+     "counts": [
+      19,
+      17,
+      4,
+      1
+     ]
+    },
+    {
+     "name": "Journal of Banking & Finance",
+     "n": 1232,
+     "total": 40.5,
+     "shares": [
+      17.0,
+      15.6,
+      4.8,
+      3.1
+     ],
+     "counts": [
+      210,
+      192,
+      59,
+      38
+     ]
+    },
+    {
+     "name": "Journal of International Business Studies",
+     "n": 396,
+     "total": 39.6,
+     "shares": [
+      11.1,
+      2.3,
+      15.7,
+      10.6
+     ],
+     "counts": [
+      44,
+      9,
+      62,
+      42
+     ]
+    },
+    {
+     "name": "The Review of Corporate Finance Studies",
+     "n": 97,
+     "total": 38.1,
+     "shares": [
+      22.7,
+      10.3,
+      2.1,
+      3.1
+     ],
+     "counts": [
+      22,
+      10,
+      2,
+      3
+     ]
+    },
+    {
+     "name": "Journal of Accounting Research",
+     "n": 220,
+     "total": 36.8,
+     "shares": [
+      15.5,
+      11.8,
+      4.1,
+      5.5
+     ],
+     "counts": [
+      34,
+      26,
+      9,
+      12
+     ]
+    },
+    {
+     "name": "Journal of Industrial Economics",
+     "n": 158,
+     "total": 36.7,
+     "shares": [
+      22.2,
+      4.4,
+      6.3,
+      3.8
+     ],
+     "counts": [
+      35,
+      7,
+      10,
+      6
+     ]
+    },
+    {
+     "name": "International Journal of Industrial Organization",
+     "n": 393,
+     "total": 36.6,
+     "shares": [
+      24.7,
+      2.5,
+      4.1,
+      5.3
+     ],
+     "counts": [
+      97,
+      10,
+      16,
+      21
+     ]
+    },
+    {
+     "name": "China Economic Review",
+     "n": 681,
+     "total": 35.1,
+     "shares": [
+      8.8,
+      3.8,
+      15.1,
+      7.3
+     ],
+     "counts": [
+      60,
+      26,
+      103,
+      50
+     ]
+    },
+    {
+     "name": "Entrepreneurship Theory and Practice",
+     "n": 322,
+     "total": 35.1,
+     "shares": [
+      20.8,
+      1.6,
+      5.3,
+      7.5
+     ],
+     "counts": [
+      67,
+      5,
+      17,
+      24
+     ]
+    },
+    {
+     "name": "Journal of Financial and Quantitative Analysis",
+     "n": 647,
+     "total": 34.2,
+     "shares": [
+      15.0,
+      14.2,
+      3.7,
+      1.2
+     ],
+     "counts": [
+      97,
+      92,
+      24,
+      8
+     ]
+    },
+    {
+     "name": "Economic Modelling",
+     "n": 1778,
+     "total": 34.1,
+     "shares": [
+      13.5,
+      8.4,
+      7.9,
+      4.3
+     ],
+     "counts": [
+      240,
+      149,
+      141,
+      77
+     ]
+    },
+    {
+     "name": "Journal of Business and Economic Statistics",
+     "n": 483,
+     "total": 33.7,
+     "shares": [
+      19.7,
+      9.9,
+      1.2,
+      2.9
+     ],
+     "counts": [
+      95,
+      48,
+      6,
+      14
+     ]
+    },
+    {
+     "name": "American Economic Journal: Microeconomics",
+     "n": 251,
+     "total": 32.3,
+     "shares": [
+      16.3,
+      6.8,
+      4.8,
+      4.4
+     ],
+     "counts": [
+      41,
+      17,
+      12,
+      11
+     ]
+    },
+    {
+     "name": "Journal of Risk and Uncertainty",
+     "n": 136,
+     "total": 31.6,
+     "shares": [
+      19.1,
+      0.0,
+      4.4,
+      8.1
+     ],
+     "counts": [
+      26,
+      0,
+      6,
+      11
+     ]
+    },
+    {
+     "name": "Journal of Economics & Management Strategy",
+     "n": 244,
+     "total": 30.7,
+     "shares": [
+      21.3,
+      0.4,
+      4.9,
+      4.1
+     ],
+     "counts": [
+      52,
+      1,
+      12,
+      10
+     ]
+    },
+    {
+     "name": "Journal of Econometrics",
+     "n": 976,
+     "total": 30.4,
+     "shares": [
+      11.7,
+      14.1,
+      2.4,
+      2.3
+     ],
+     "counts": [
+      114,
+      138,
+      23,
+      22
+     ]
+    },
+    {
+     "name": "Journal of Accounting and Economics",
+     "n": 245,
+     "total": 29.8,
+     "shares": [
+      16.7,
+      5.3,
+      4.5,
+      3.3
+     ],
+     "counts": [
+      41,
+      13,
+      11,
+      8
+     ]
+    },
+    {
+     "name": "The Stata Journal",
+     "n": 362,
+     "total": 29.3,
+     "shares": [
+      14.1,
+      3.9,
+      7.5,
+      3.9
+     ],
+     "counts": [
+      51,
+      14,
+      27,
+      14
+     ]
+    },
+    {
+     "name": "Journal of Corporate Finance",
+     "n": 1022,
+     "total": 28.3,
+     "shares": [
+      11.4,
+      6.6,
+      8.1,
+      2.2
+     ],
+     "counts": [
+      117,
+      67,
+      83,
+      22
+     ]
+    },
+    {
+     "name": "Econometrics Journal",
+     "n": 147,
+     "total": 26.5,
+     "shares": [
+      14.3,
+      8.2,
+      2.0,
+      2.0
+     ],
+     "counts": [
+      21,
+      12,
+      3,
+      3
+     ]
+    },
+    {
+     "name": "Journal of Economic Psychology",
+     "n": 412,
+     "total": 26.0,
+     "shares": [
+      11.9,
+      1.5,
+      5.3,
+      7.3
+     ],
+     "counts": [
+      49,
+      6,
+      22,
+      30
+     ]
+    },
+    {
+     "name": "Experimental Economics",
+     "n": 258,
+     "total": 23.6,
+     "shares": [
+      13.6,
+      1.6,
+      2.7,
+      5.8
+     ],
+     "counts": [
+      35,
+      4,
+      7,
+      15
+     ]
+    },
+    {
+     "name": "Journal of Business Ethics",
+     "n": 1865,
+     "total": 22.4,
+     "shares": [
+      12.8,
+      0.6,
+      3.6,
+      5.4
+     ],
+     "counts": [
+      239,
+      11,
+      68,
+      100
+     ]
+    },
+    {
+     "name": "Journal of Financial Markets",
+     "n": 215,
+     "total": 20.0,
+     "shares": [
+      6.5,
+      10.2,
+      3.3,
+      0.0
+     ],
+     "counts": [
+      14,
+      22,
+      7,
+      0
+     ]
+    },
+    {
+     "name": "Journal of Economic Theory",
+     "n": 735,
+     "total": 19.9,
+     "shares": [
+      7.9,
+      9.3,
+      1.1,
+      1.6
+     ],
+     "counts": [
+      58,
+      68,
+      8,
+      12
+     ]
+    },
+    {
+     "name": "Financial Management",
+     "n": 211,
+     "total": 18.5,
+     "shares": [
+      7.1,
+      6.2,
+      3.3,
+      1.9
+     ],
+     "counts": [
+      15,
+      13,
+      7,
+      4
+     ]
+    },
+    {
+     "name": "Marketing Science",
+     "n": 360,
+     "total": 18.1,
+     "shares": [
+      10.3,
+      1.7,
+      1.1,
+      5.0
+     ],
+     "counts": [
+      37,
+      6,
+      4,
+      18
+     ]
+    },
+    {
+     "name": "Journal of Financial Econometrics",
+     "n": 177,
+     "total": 17.5,
+     "shares": [
+      4.5,
+      11.3,
+      1.7,
+      0.0
+     ],
+     "counts": [
+      8,
+      20,
+      3,
+      0
+     ]
+    },
+    {
+     "name": "International Review of Financial Analysis",
+     "n": 904,
+     "total": 17.1,
+     "shares": [
+      6.3,
+      4.2,
+      3.8,
+      2.9
+     ],
+     "counts": [
+      57,
+      38,
+      34,
+      26
+     ]
+    },
+    {
+     "name": "Theoretical Economics",
+     "n": 255,
+     "total": 16.5,
+     "shares": [
+      5.9,
+      6.3,
+      2.4,
+      2.0
+     ],
+     "counts": [
+      15,
+      16,
+      6,
+      5
+     ]
+    },
+    {
+     "name": "Journal of Consumer Research",
+     "n": 423,
+     "total": 15.1,
+     "shares": [
+      11.1,
+      0.2,
+      1.2,
+      2.6
+     ],
+     "counts": [
+      47,
+      1,
+      5,
+      11
+     ]
+    },
+    {
+     "name": "Contemporary Accounting Research",
+     "n": 441,
+     "total": 12.9,
+     "shares": [
+      7.7,
+      1.4,
+      1.8,
+      2.0
+     ],
+     "counts": [
+      34,
+      6,
+      8,
+      9
+     ]
+    },
+    {
+     "name": "Quantitative Marketing and Economics",
+     "n": 70,
+     "total": 12.9,
+     "shares": [
+      10.0,
+      1.4,
+      0.0,
+      1.4
+     ],
+     "counts": [
+      7,
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "name": "Econometric Theory",
+     "n": 319,
+     "total": 9.7,
+     "shares": [
+      1.9,
+      4.1,
+      1.3,
+      2.5
+     ],
+     "counts": [
+      6,
+      13,
+      4,
+      8
+     ]
+    },
+    {
+     "name": "Mathematical Finance",
+     "n": 180,
+     "total": 2.2,
+     "shares": [
+      0.6,
+      1.1,
+      0.6,
+      0.0
+     ],
+     "counts": [
+      1,
+      2,
+      1,
+      0
+     ]
+    }
+   ]
+  },
+  "readability": {
    "groups": {
-    "Any policy body": {
-     "n": 16109,
-     "bars": [
+    "Same specific topic": {
+     "n": 20544,
+     "points": [
       {
-       "name": "2016",
-       "count": 1054,
-       "n": 1468,
-       "percentage": 71.8
+       "x": -5.2,
+       "y": 58.9,
+       "n": 1028,
+       "from": -39.1,
+       "to": 1.2
       },
       {
-       "name": "2017",
-       "count": 1055,
-       "n": 1484,
-       "percentage": 71.1
+       "x": 3.9,
+       "y": 59.9,
+       "n": 1028,
+       "from": 1.2,
+       "to": 6.2
       },
       {
-       "name": "2018",
-       "count": 1128,
-       "n": 1606,
-       "percentage": 70.2
+       "x": 8.1,
+       "y": 59.2,
+       "n": 1044,
+       "from": 6.3,
+       "to": 9.7
       },
       {
-       "name": "2019",
-       "count": 1126,
-       "n": 1639,
-       "percentage": 68.7
+       "x": 11.1,
+       "y": 60.5,
+       "n": 1013,
+       "from": 9.7,
+       "to": 12.3
       },
       {
-       "name": "2020",
-       "count": 1165,
-       "n": 1809,
-       "percentage": 64.4
+       "x": 13.4,
+       "y": 59.4,
+       "n": 1027,
+       "from": 12.3,
+       "to": 14.5
       },
       {
-       "name": "2021",
-       "count": 1038,
-       "n": 1695,
-       "percentage": 61.2
+       "x": 15.5,
+       "y": 60.3,
+       "n": 1032,
+       "from": 14.5,
+       "to": 16.5
       },
       {
-       "name": "2022",
-       "count": 933,
-       "n": 1559,
-       "percentage": 59.8
+       "x": 17.4,
+       "y": 60.8,
+       "n": 1021,
+       "from": 16.5,
+       "to": 18.3
       },
       {
-       "name": "2023",
-       "count": 848,
-       "n": 1569,
-       "percentage": 54.0
+       "x": 19.1,
+       "y": 60.2,
+       "n": 1031,
+       "from": 18.3,
+       "to": 20.0
       },
       {
-       "name": "2024",
-       "count": 766,
-       "n": 1677,
-       "percentage": 45.7
+       "x": 20.8,
+       "y": 61.2,
+       "n": 1025,
+       "from": 20.0,
+       "to": 21.6
       },
       {
-       "name": "2025",
-       "count": 543,
-       "n": 1603,
-       "percentage": 33.9
+       "x": 22.4,
+       "y": 60.2,
+       "n": 1023,
+       "from": 21.6,
+       "to": 23.2
+      },
+      {
+       "x": 24.0,
+       "y": 61.0,
+       "n": 1038,
+       "from": 23.3,
+       "to": 24.8
+      },
+      {
+       "x": 25.6,
+       "y": 62.4,
+       "n": 1022,
+       "from": 24.9,
+       "to": 26.4
+      },
+      {
+       "x": 27.2,
+       "y": 57.7,
+       "n": 1024,
+       "from": 26.4,
+       "to": 28.0
+      },
+      {
+       "x": 28.9,
+       "y": 63.8,
+       "n": 1027,
+       "from": 28.0,
+       "to": 29.8
+      },
+      {
+       "x": 30.7,
+       "y": 60.8,
+       "n": 1027,
+       "from": 29.8,
+       "to": 31.7
+      },
+      {
+       "x": 32.6,
+       "y": 62.3,
+       "n": 1031,
+       "from": 31.7,
+       "to": 33.5
+      },
+      {
+       "x": 34.7,
+       "y": 59.8,
+       "n": 1027,
+       "from": 33.5,
+       "to": 36.0
+      },
+      {
+       "x": 37.4,
+       "y": 63.3,
+       "n": 1025,
+       "from": 36.0,
+       "to": 38.9
+      },
+      {
+       "x": 40.9,
+       "y": 60.0,
+       "n": 1023,
+       "from": 38.9,
+       "to": 43.2
+      },
+      {
+       "x": 48.4,
+       "y": 61.0,
+       "n": 1028,
+       "from": 43.2,
+       "to": 77.2
       }
-     ]
-    },
-    "Governments and legislatures": {
-     "n": 16109,
-     "bars": [
+     ],
+     "fit": [
       {
-       "name": "2016",
-       "count": 723,
-       "n": 1468,
-       "percentage": 49.3
+       "x": -5.2,
+       "y": 59.34
       },
       {
-       "name": "2017",
-       "count": 691,
-       "n": 1484,
-       "percentage": 46.6
-      },
-      {
-       "name": "2018",
-       "count": 752,
-       "n": 1606,
-       "percentage": 46.8
-      },
-      {
-       "name": "2019",
-       "count": 753,
-       "n": 1639,
-       "percentage": 45.9
-      },
-      {
-       "name": "2020",
-       "count": 692,
-       "n": 1809,
-       "percentage": 38.3
-      },
-      {
-       "name": "2021",
-       "count": 562,
-       "n": 1695,
-       "percentage": 33.2
-      },
-      {
-       "name": "2022",
-       "count": 504,
-       "n": 1559,
-       "percentage": 32.3
-      },
-      {
-       "name": "2023",
-       "count": 462,
-       "n": 1569,
-       "percentage": 29.4
-      },
-      {
-       "name": "2024",
-       "count": 362,
-       "n": 1677,
-       "percentage": 21.6
-      },
-      {
-       "name": "2025",
-       "count": 213,
-       "n": 1603,
-       "percentage": 13.3
-      }
-     ]
-    },
-    "Central banks": {
-     "n": 16109,
-     "bars": [
-      {
-       "name": "2016",
-       "count": 737,
-       "n": 1468,
-       "percentage": 50.2
-      },
-      {
-       "name": "2017",
-       "count": 751,
-       "n": 1484,
-       "percentage": 50.6
-      },
-      {
-       "name": "2018",
-       "count": 796,
-       "n": 1606,
-       "percentage": 49.6
-      },
-      {
-       "name": "2019",
-       "count": 768,
-       "n": 1639,
-       "percentage": 46.9
-      },
-      {
-       "name": "2020",
-       "count": 766,
-       "n": 1809,
-       "percentage": 42.3
-      },
-      {
-       "name": "2021",
-       "count": 680,
-       "n": 1695,
-       "percentage": 40.1
-      },
-      {
-       "name": "2022",
-       "count": 553,
-       "n": 1559,
-       "percentage": 35.5
-      },
-      {
-       "name": "2023",
-       "count": 510,
-       "n": 1569,
-       "percentage": 32.5
-      },
-      {
-       "name": "2024",
-       "count": 419,
-       "n": 1677,
-       "percentage": 25.0
-      },
-      {
-       "name": "2025",
-       "count": 254,
-       "n": 1603,
-       "percentage": 15.8
-      }
-     ]
-    },
-    "International organisations": {
-     "n": 16109,
-     "bars": [
-      {
-       "name": "2016",
-       "count": 669,
-       "n": 1468,
-       "percentage": 45.6
-      },
-      {
-       "name": "2017",
-       "count": 666,
-       "n": 1484,
-       "percentage": 44.9
-      },
-      {
-       "name": "2018",
-       "count": 736,
-       "n": 1606,
-       "percentage": 45.8
-      },
-      {
-       "name": "2019",
-       "count": 701,
-       "n": 1639,
-       "percentage": 42.8
-      },
-      {
-       "name": "2020",
-       "count": 689,
-       "n": 1809,
-       "percentage": 38.1
-      },
-      {
-       "name": "2021",
-       "count": 589,
-       "n": 1695,
-       "percentage": 34.7
-      },
-      {
-       "name": "2022",
-       "count": 516,
-       "n": 1559,
-       "percentage": 33.1
-      },
-      {
-       "name": "2023",
-       "count": 486,
-       "n": 1569,
-       "percentage": 31.0
-      },
-      {
-       "name": "2024",
-       "count": 377,
-       "n": 1677,
-       "percentage": 22.5
-      },
-      {
-       "name": "2025",
-       "count": 194,
-       "n": 1603,
-       "percentage": 12.1
-      }
-     ]
-    },
-    "Think tanks and NGOs": {
-     "n": 16109,
-     "bars": [
-      {
-       "name": "2016",
-       "count": 631,
-       "n": 1468,
-       "percentage": 43.0
-      },
-      {
-       "name": "2017",
-       "count": 657,
-       "n": 1484,
-       "percentage": 44.3
-      },
-      {
-       "name": "2018",
-       "count": 699,
-       "n": 1606,
-       "percentage": 43.5
-      },
-      {
-       "name": "2019",
-       "count": 686,
-       "n": 1639,
-       "percentage": 41.9
-      },
-      {
-       "name": "2020",
-       "count": 675,
-       "n": 1809,
-       "percentage": 37.3
-      },
-      {
-       "name": "2021",
-       "count": 564,
-       "n": 1695,
-       "percentage": 33.3
-      },
-      {
-       "name": "2022",
-       "count": 526,
-       "n": 1559,
-       "percentage": 33.7
-      },
-      {
-       "name": "2023",
-       "count": 440,
-       "n": 1569,
-       "percentage": 28.0
-      },
-      {
-       "name": "2024",
-       "count": 339,
-       "n": 1677,
-       "percentage": 20.2
-      },
-      {
-       "name": "2025",
-       "count": 221,
-       "n": 1603,
-       "percentage": 13.8
+       "x": 48.4,
+       "y": 61.81
       }
      ]
     }

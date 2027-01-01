@@ -39,7 +39,8 @@ const GRAPHS_MAP = {
     { id: "ari-topics", title: "Priorities by Topic" },
   ],
   5: [
-    { id: "overton-journals", title: "Policy Citations by Journal" },
+    { id: "overton-journal-tiers", title: "Policy Citations by Journal" },
+    { id: "overton-readability", title: "Abstract Readability" },
     { id: "overton-years", title: "Policy Citations by Year" },
   ],
   6: [

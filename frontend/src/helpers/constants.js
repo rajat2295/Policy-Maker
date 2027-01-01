@@ -126,7 +126,7 @@ const ALL_TABS = [
     label: "Government priorities",
     path: "government-priorities",
     source: "ari",
-    published: false,
+    published: true,
   },
   {
     id: 5,
@@ -140,7 +140,7 @@ const ALL_TABS = [
     label: "Speeches",
     path: "speeches",
     source: "speeches",
-    published: false,
+    published: true,
   },
 ];
 export const TABS = ALL_TABS.filter((t) => t.published || import.meta.env.DEV);

@@ -18,11 +18,15 @@ items = items[(items.classification_status == "coded") & (items.duplicate_status
 def codes(df, stem):
     return df[[f"{stem}_{i}" for i in (1, 2, 3)]].apply(lambda r: list(r.dropna()), axis=1).tolist()
 
+# Every department counts equally. Otherwise the few with the longest lists (e.g.
+# 482 of the 3,514 UK priorities are from DSIT) would decide the results.
 titles = jel_titles()
 fields, topics = {}, {}
 for label, country in GROUPS.items():
     df = items[items.country == country]
-    fields[label] = share_bars(codes(df, "jel_section"), titles)
-    topics[label] = share_bars(codes(df, "jel_group"), titles, top=15)
+    fields[label] = share_bars(codes(df, "jel_section"), titles, departments=df.issuer)
+    topics[label] = share_bars(
+        codes(df, "jel_group"), titles, top=15, departments=df.issuer
+    )
 
 write("ari", INPUT, {"fields": {"groups": fields}, "topics": {"groups": topics}})

@@ -1,6 +1,6 @@
 {
  "source": "speeches",
- "built": "2026-12-29",
+ "built": "2026-12-31",
  "input_file": "speeches_jul2026.csv",
  "charts": {
   "fields": {
@@ -9,126 +9,128 @@
      "n": 172,
      "bars": [
       {
-       "name": "Public Economics (H)",
-       "count": 76,
-       "percentage": 44.2
-      },
-      {
-       "name": "International Economics (F)",
-       "count": 32,
-       "percentage": 18.6
-      },
-      {
        "name": "Health, Education, and Welfare (I)",
        "count": 30,
-       "percentage": 17.4
+       "percentage": 30.2
       },
       {
-       "name": "Urban, Rural, Regional, Real Estate, and Transportation Economics (R)",
-       "count": 29,
-       "percentage": 16.9
-      },
-      {
-       "name": "Law and Economics (K)",
-       "count": 20,
-       "percentage": 11.6
+       "name": "Public Economics (H)",
+       "count": 76,
+       "percentage": 28.0
       },
       {
        "name": "Industrial Organization (L)",
        "count": 19,
-       "percentage": 11.0
+       "percentage": 16.7
       },
       {
        "name": "Agricultural and Natural Resource Economics • Environmental and Ecological Economics (Q)",
        "count": 19,
-       "percentage": 11.0
+       "percentage": 16.2
+      },
+      {
+       "name": "International Economics (F)",
+       "count": 32,
+       "percentage": 15.9
+      },
+      {
+       "name": "Law and Economics (K)",
+       "count": 20,
+       "percentage": 11.8
       },
       {
        "name": "Labor and Demographic Economics (J)",
        "count": 16,
-       "percentage": 9.3
+       "percentage": 10.4
       },
       {
        "name": "Microeconomics (D)",
        "count": 8,
-       "percentage": 4.7
+       "percentage": 8.7
       },
       {
-       "name": "Macroeconomics and Monetary Economics (E)",
-       "count": 6,
-       "percentage": 3.5
-      },
-      {
-       "name": "Financial Economics (G)",
-       "count": 4,
-       "percentage": 2.3
+       "name": "Urban, Rural, Regional, Real Estate, and Transportation Economics (R)",
+       "count": 29,
+       "percentage": 6.2
       },
       {
        "name": "Economic Development, Innovation, Technological Change, and Growth (O)",
        "count": 4,
-       "percentage": 2.3
+       "percentage": 4.1
+      },
+      {
+       "name": "Macroeconomics and Monetary Economics (E)",
+       "count": 6,
+       "percentage": 1.3
+      },
+      {
+       "name": "Financial Economics (G)",
+       "count": 4,
+       "percentage": 0.9
       }
-     ]
+     ],
+     "departments": 18
     },
     "US agency heads": {
      "n": 139,
      "bars": [
       {
-       "name": "International Economics (F)",
-       "count": 60,
-       "percentage": 43.2
-      },
-      {
        "name": "Public Economics (H)",
        "count": 40,
-       "percentage": 28.8
-      },
-      {
-       "name": "Law and Economics (K)",
-       "count": 29,
-       "percentage": 20.9
-      },
-      {
-       "name": "Agricultural and Natural Resource Economics • Environmental and Ecological Economics (Q)",
-       "count": 28,
-       "percentage": 20.1
-      },
-      {
-       "name": "Industrial Organization (L)",
-       "count": 21,
-       "percentage": 15.1
+       "percentage": 32.7
       },
       {
        "name": "Health, Education, and Welfare (I)",
        "count": 17,
-       "percentage": 12.2
+       "percentage": 21.7
+      },
+      {
+       "name": "Agricultural and Natural Resource Economics • Environmental and Ecological Economics (Q)",
+       "count": 28,
+       "percentage": 21.4
+      },
+      {
+       "name": "Law and Economics (K)",
+       "count": 29,
+       "percentage": 21.1
+      },
+      {
+       "name": "Industrial Organization (L)",
+       "count": 21,
+       "percentage": 17.4
+      },
+      {
+       "name": "International Economics (F)",
+       "count": 60,
+       "percentage": 16.0
       },
       {
        "name": "Urban, Rural, Regional, Real Estate, and Transportation Economics (R)",
        "count": 12,
-       "percentage": 8.6
+       "percentage": 12.0
       },
       {
        "name": "Labor and Demographic Economics (J)",
        "count": 7,
-       "percentage": 5.0
+       "percentage": 10.1
       },
       {
        "name": "Microeconomics (D)",
        "count": 6,
-       "percentage": 4.3
+       "percentage": 2.0
       },
       {
        "name": "Financial Economics (G)",
        "count": 3,
-       "percentage": 2.2
+       "percentage": 1.1
       },
       {
        "name": "Economic Development, Innovation, Technological Change, and Growth (O)",
        "count": 2,
-       "percentage": 1.4
+       "percentage": 0.2
       }
-     ]
+     ],
+     "departments": 16
     }
    }
   },
@@ -138,161 +140,163 @@
      "n": 172,
      "bars": [
       {
-       "name": "National Government Expenditures and Related Policies (H5)",
-       "count": 30,
-       "percentage": 17.4
-      },
-      {
-       "name": "State and Local Government • Intergovernmental Relations (H7)",
-       "count": 26,
-       "percentage": 15.1
-      },
-      {
-       "name": "International Factor Movements and International Business (F2)",
-       "count": 16,
-       "percentage": 9.3
-      },
-      {
-       "name": "Real Estate Markets, Spatial Production Analysis, and Firm Location (R3)",
-       "count": 16,
-       "percentage": 9.3
-      },
-      {
        "name": "Education and Research Institutions (I2)",
        "count": 14,
-       "percentage": 8.1
-      },
-      {
-       "name": "Legal Procedure, the Legal System, and Illegal Behavior (K4)",
-       "count": 12,
-       "percentage": 7.0
-      },
-      {
-       "name": "Welfare, Well-Being, and Poverty (I3)",
-       "count": 11,
-       "percentage": 6.4
-      },
-      {
-       "name": "Regional Government Analysis (R5)",
-       "count": 11,
-       "percentage": 6.4
-      },
-      {
-       "name": "Miscellaneous Issues (H8)",
-       "count": 10,
-       "percentage": 5.8
+       "percentage": 14.0
       },
       {
        "name": "Health (I1)",
        "count": 10,
-       "percentage": 5.8
+       "percentage": 10.5
       },
       {
-       "name": "International Relations, National Security, and International Political Economy (F5)",
-       "count": 9,
-       "percentage": 5.2
+       "name": "Welfare, Well-Being, and Poverty (I3)",
+       "count": 11,
+       "percentage": 10.5
       },
       {
-       "name": "Agriculture (Q1)",
-       "count": 9,
-       "percentage": 5.2
+       "name": "Public Administration and Miscellaneous Public Economics (H8)",
+       "count": 10,
+       "percentage": 9.2
       },
       {
-       "name": "Other Substantive Areas of Law (K3)",
-       "count": 8,
-       "percentage": 4.7
+       "name": "National Government Expenditures and Related Policies (H5)",
+       "count": 30,
+       "percentage": 9.0
       },
       {
-       "name": "Environmental Economics (Q5)",
-       "count": 8,
-       "percentage": 4.7
+       "name": "Energy (Q4)",
+       "count": 5,
+       "percentage": 8.2
       },
       {
        "name": "Trade (F1)",
        "count": 6,
-       "percentage": 3.5
+       "percentage": 7.1
+      },
+      {
+       "name": "Legal Procedure, the Legal System, and Illegal Behavior (K4)",
+       "count": 12,
+       "percentage": 7.1
+      },
+      {
+       "name": "Regulation and Industrial Policy (L5)",
+       "count": 6,
+       "percentage": 7.0
+      },
+      {
+       "name": "Analysis of Collective Decision-Making (D7)",
+       "count": 4,
+       "percentage": 5.9
+      },
+      {
+       "name": "Agriculture (Q1)",
+       "count": 9,
+       "percentage": 5.6
+      },
+      {
+       "name": "Industry Studies: Transportation and Utilities (L9)",
+       "count": 5,
+       "percentage": 4.8
+      },
+      {
+       "name": "Other Substantive Areas of Law (K3)",
+       "count": 8,
+       "percentage": 4.6
+      },
+      {
+       "name": "Taxation, Subsidies, and Revenue (H2)",
+       "count": 5,
+       "percentage": 4.5
+      },
+      {
+       "name": "International Factor Movements and International Business (F2)",
+       "count": 16,
+       "percentage": 4.2
       }
-     ]
+     ],
+     "departments": 18
     },
     "US agency heads": {
      "n": 139,
      "bars": [
       {
-       "name": "International Relations, National Security, and International Political Economy (F5)",
-       "count": 35,
-       "percentage": 25.2
-      },
-      {
        "name": "Legal Procedure, the Legal System, and Illegal Behavior (K4)",
        "count": 25,
-       "percentage": 18.0
-      },
-      {
-       "name": "Trade (F1)",
-       "count": 17,
-       "percentage": 12.2
+       "percentage": 13.4
       },
       {
        "name": "National Government Expenditures and Related Policies (H5)",
        "count": 16,
-       "percentage": 11.5
+       "percentage": 12.4
       },
       {
-       "name": "Agriculture (Q1)",
-       "count": 11,
-       "percentage": 7.9
-      },
-      {
-       "name": "Miscellaneous Issues (H8)",
+       "name": "Public Administration and Miscellaneous Public Economics (H8)",
        "count": 10,
-       "percentage": 7.2
-      },
-      {
-       "name": "International Factor Movements and International Business (F2)",
-       "count": 9,
-       "percentage": 6.5
-      },
-      {
-       "name": "International Finance (F3)",
-       "count": 9,
-       "percentage": 6.5
-      },
-      {
-       "name": "Taxation, Subsidies, and Revenue (H2)",
-       "count": 9,
-       "percentage": 6.5
+       "percentage": 9.9
       },
       {
        "name": "Health (I1)",
        "count": 8,
-       "percentage": 5.8
+       "percentage": 9.4
       },
       {
-       "name": "Education and Research Institutions (I2)",
-       "count": 7,
-       "percentage": 5.0
+       "name": "Environmental Economics (Q5)",
+       "count": 4,
+       "percentage": 9.4
       },
       {
-       "name": "Regulation and Industrial Policy (L5)",
-       "count": 7,
-       "percentage": 5.0
-      },
-      {
-       "name": "Energy (Q4)",
-       "count": 7,
-       "percentage": 5.0
-      },
-      {
-       "name": "Industry Studies: Transportation and Utilities (L9)",
-       "count": 6,
-       "percentage": 4.3
+       "name": "Transportation Economics (R4)",
+       "count": 5,
+       "percentage": 8.1
       },
       {
        "name": "State and Local Government • Intergovernmental Relations (H7)",
        "count": 5,
-       "percentage": 3.6
+       "percentage": 6.8
+      },
+      {
+       "name": "Welfare, Well-Being, and Poverty (I3)",
+       "count": 2,
+       "percentage": 6.6
+      },
+      {
+       "name": "Industry Studies: Transportation and Utilities (L9)",
+       "count": 6,
+       "percentage": 6.4
+      },
+      {
+       "name": "Other Substantive Areas of Law (K3)",
+       "count": 3,
+       "percentage": 6.4
+      },
+      {
+       "name": "International Factor Movements and International Business (F2)",
+       "count": 9,
+       "percentage": 5.9
+      },
+      {
+       "name": "Education and Research Institutions (I2)",
+       "count": 7,
+       "percentage": 5.8
+      },
+      {
+       "name": "International Relations, National Security, and International Political Economy (F5)",
+       "count": 35,
+       "percentage": 5.8
+      },
+      {
+       "name": "Energy (Q4)",
+       "count": 7,
+       "percentage": 5.4
+      },
+      {
+       "name": "Agriculture (Q1)",
+       "count": 11,
+       "percentage": 5.0
       }
-     ]
+     ],
+     "departments": 16
     }
    }
   }
